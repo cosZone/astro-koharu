@@ -457,5 +457,12 @@
     "startDate": "2026-11-21",
     "endDate": "2026-11-22",
     "id": "126"
+  },
+  {
+    "id": "127",
+    "title": "新增 codex_task_hook 项目",
+    "description": "一个 Codex Hook 插件：每轮任务结束后自动审查本轮 Git 变更，并生成 Markdown Review 报告。",
+    "type": "project",
+    "startDate": "2026-11-30"
   }
 ]
