@@ -6,6 +6,9 @@ import themeStyles from '@/styles/components/twikoo.css?inline';
 
 // Config is module-level static data parsed from YAML at build time - won't change at runtime
 const config = commentConfig.twikoo;
+// Twikoo's entry injects its stylesheet only once at module evaluation. Astro's ClientRouter
+// replaces <head> on in-site navigation, so keep a reference and re-attach it when detached.
+let baseStyles: HTMLStyleElement | null = null;
 
 function TwikooSkeleton() {
   return (
@@ -39,24 +42,26 @@ export default function Twikoo() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
 
   useEffect(() => {
-    if (!config || !containerRef.current) return;
+    const container = containerRef.current;
+    if (!config || !container) return;
     let active = true;
 
     const initTwikoo = async () => {
-      if (!containerRef.current) return;
       setStatus('loading');
       // Clear container to avoid duplicate init (Twikoo has no destroy/update API)
-      containerRef.current.innerHTML = '';
+      container.innerHTML = '';
       const locale = getLocaleFromUrl(window.location.pathname);
       try {
         // Dynamic import: twikoo is a browser-only bundle (~360KB) with no type definitions,
         // and accesses `document` at module load time — lazy loading is the cleanest approach.
         // The package's public entry injects its own stylesheet.
         const { init } = await import('twikoo');
-        if (!containerRef.current) return;
+        baseStyles ??= document.head.querySelector<HTMLStyleElement>('style[data-twikoo]');
+        if (!container.isConnected) return;
+        if (baseStyles && !baseStyles.isConnected) document.head.appendChild(baseStyles);
         await init({
           envId: config.envId,
-          el: containerRef.current,
+          el: container,
           region: config.region,
           path: config.path ?? window.location.pathname,
           lang: config.lang ?? getHtmlLang(locale),
