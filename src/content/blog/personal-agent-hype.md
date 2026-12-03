@@ -2,7 +2,24 @@
 link: 'personal-agent-hype'
 title: '换个壳子就是 Personal Agent？都是噱头罢了！'
 date: '2026-12-03 12:00:00'
-draft: true
+description: '从 OpenClaw、Hermes 到 Muse，回看 Personal Agent 热潮背后的技术延续与产品转向，并讨论长期记忆、目标跟进、跨应用协作和普通用户门槛为何仍是落地难点。'
+tags:
+  - AI Agent
+  - Personal Agent
+  - OpenClaw
+  - Hermes
+  - Muse
+categories:
+  - 技术笔记
+keywords:
+  - Personal Agent
+  - AI Agent
+  - OpenClaw
+  - Hermes
+  - Muse
+  - 长期记忆
+  - 跨应用工作流
+draft: false
 ---
 
 # 换个壳子就是 Personal Agent？都是噱头罢了！
