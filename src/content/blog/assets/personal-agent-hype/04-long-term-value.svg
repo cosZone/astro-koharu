@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Personal Agent 的长期价值由四种能力共同构成</title>
+  <desc id="desc">动态记忆、长期目标、跨应用工作流和时间累积的默契围绕用户形成循环。</desc>
+  <rect width="1200" height="680" rx="28" fill="#F4F0E7"/>
+  <text x="72" y="64" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" letter-spacing="2">04  /  时间的复利</text>
+  <text x="72" y="122" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="38" font-weight="700">真正的壁垒，来自越来越懂你</text>
+  <ellipse cx="600" cy="380" rx="355" ry="205" fill="none" stroke="#C8C1B4" stroke-width="3" stroke-dasharray="8 11"/>
+  <path d="M396 245C450 173 520 157 586 174M804 220C874 231 934 301 949 360M864 524C778 583 690 594 615 580M334 495C276 444 252 377 268 321" fill="none" stroke="#BE5B48" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="600" cy="380" r="116" fill="#23364A"/>
+  <circle cx="600" cy="338" r="29" fill="#F3D8CF"/>
+  <path d="M535 433C544 386 656 386 665 433" fill="#DDE8E1"/>
+  <text x="600" y="472" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">长期协作</text>
+  <circle cx="320" cy="285" r="76" fill="#DDE8E1" stroke="#557D70" stroke-width="3"/>
+  <circle cx="880" cy="285" r="76" fill="#F3D8CF" stroke="#BE5B48" stroke-width="3"/>
+  <circle cx="320" cy="515" r="76" fill="#E8DDBF" stroke="#B58E41" stroke-width="3"/>
+  <circle cx="880" cy="515" r="76" fill="#E2DFD6" stroke="#687381" stroke-width="3"/>
+  <path d="M300 286C300 272 340 272 340 286V308H300Z" fill="none" stroke="#557D70" stroke-width="4"/>
+  <path d="M302 264C302 238 338 238 338 264" fill="none" stroke="#557D70" stroke-width="4" stroke-linecap="round"/>
+  <path d="M856 287L875 306L907 266" fill="none" stroke="#BE5B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M289 520H351M320 489V543" stroke="#B58E41" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="320" cy="515" r="17" fill="none" stroke="#B58E41" stroke-width="4"/>
+  <path d="M858 495H902V535H858ZM868 485V504M892 485V504M858 511H902" fill="none" stroke="#687381" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="162" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">会整理的记忆</text>
+  <text x="320" y="191" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15">提炼，也会遗忘</text>
+  <text x="880" y="162" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">长期目标</text>
+  <text x="880" y="191" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15">让日常行动连成线</text>
+  <text x="320" y="615" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">跨应用工作流</text>
+  <text x="320" y="640" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15">信息不再彼此隔离</text>
+  <text x="880" y="615" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">时间积累的默契</text>
+  <text x="880" y="640" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15">理解逐渐变得具体</text>
+</svg>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">OpenClaw、Hermes 到 Muse 的产品热潮时间线</title>
+  <desc id="desc">三波产品热潮采用不同切入方式，文章认为底层 Agent 能力并未因此发生代际变化。</desc>
+  <rect width="1200" height="680" rx="28" fill="#F4F0E7"/>
+  <text x="72" y="64" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" letter-spacing="2">02  /  前浪与新潮</text>
+  <text x="72" y="122" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="38" font-weight="700">热潮换了主角，故事仍围绕 Agent</text>
+  <path d="M120 340C250 265 345 270 455 340S665 410 770 340S970 270 1080 340" fill="none" stroke="#C8C1B4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120 340C250 265 345 270 455 340S665 410 770 340S970 270 1080 340" fill="none" stroke="#BE5B48" stroke-width="3" stroke-dasharray="4 17" stroke-linecap="round"/>
+  <circle cx="180" cy="315" r="60" fill="#DDE8E1" stroke="#557D70" stroke-width="4"/>
+  <circle cx="600" cy="360" r="60" fill="#F3D8CF" stroke="#BE5B48" stroke-width="4"/>
+  <circle cx="1010" cy="315" r="60" fill="#E8DDBF" stroke="#B58E41" stroke-width="4"/>
+  <text x="180" y="324" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">本地部署</text>
+  <text x="600" y="369" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">持久记忆</text>
+  <text x="1010" y="324" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">云端常驻</text>
+  <text x="180" y="212" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">OpenClaw</text>
+  <text x="180" y="245" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">“养小龙虾”</text>
+  <text x="600" y="475" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">Hermes</text>
+  <text x="600" y="508" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">自我进化的承诺</text>
+  <text x="1010" y="212" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">Muse</text>
+  <text x="1010" y="245" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">面向大众的包装</text>
+  <path d="M110 565H1090" stroke="#D9D3C7" stroke-width="2"/>
+  <text x="115" y="610" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">贯穿始终</text>
+  <rect x="250" y="580" width="170" height="46" rx="23" fill="#23364A"/>
+  <rect x="445" y="580" width="170" height="46" rx="23" fill="#23364A"/>
+  <rect x="640" y="580" width="170" height="46" rx="23" fill="#23364A"/>
+  <rect x="835" y="580" width="170" height="46" rx="23" fill="#23364A"/>
+  <text x="335" y="610" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">模型</text>
+  <text x="530" y="610" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">工具调用</text>
+  <text x="725" y="610" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">任务执行</text>
+  <text x="920" y="610" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">上下文记忆</text>
+</svg>

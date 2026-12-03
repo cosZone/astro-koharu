@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Personal Agent 普及前仍有数据围墙与交互门槛</title>
+  <desc id="desc">通往自然协作的路上，跨应用数据权限和无需学习提示词的交互体验仍是两道关口。</desc>
+  <rect width="1200" height="680" rx="28" fill="#F4F0E7"/>
+  <text x="72" y="64" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" letter-spacing="2">06  /  走向日常之前</text>
+  <text x="72" y="122" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="38" font-weight="700">愿景已经清楚，路上还有两道硬坎</text>
+  <path d="M112 412H1090" stroke="#C8C1B4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M112 412H1090" stroke="#557D70" stroke-width="3" stroke-dasharray="5 15" stroke-linecap="round"/>
+  <circle cx="130" cy="412" r="48" fill="#23364A"/>
+  <circle cx="130" cy="394" r="15" fill="#F3D8CF"/>
+  <path d="M98 444C103 419 157 419 162 444" fill="#DDE8E1"/>
+  <text x="130" y="503" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">用户的日常</text>
+  <rect x="316" y="318" width="196" height="190" rx="12" fill="#E8DDBF" stroke="#B58E41" stroke-width="3"/>
+  <path d="M316 361H512M365 318V508M414 318V508M463 318V508" stroke="#B58E41" stroke-width="2"/>
+  <path d="M316 318L365 287L365 318M512 318L463 287L463 318" fill="#E8DDBF" stroke="#B58E41" stroke-width="3" stroke-linejoin="round"/>
+  <text x="414" y="402" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">数据围墙</text>
+  <text x="414" y="443" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="16">应用与平台彼此隔离</text>
+  <rect x="620" y="308" width="206" height="205" rx="14" fill="#FFFDF8" stroke="#BE5B48" stroke-width="3"/>
+  <path d="M656 378H790V466H656Z" fill="#F3D8CF"/>
+  <path d="M694 378V354C694 323 752 323 752 354V378" fill="none" stroke="#BE5B48" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="723" cy="415" r="8" fill="#BE5B48"/>
+  <path d="M723 423V442" stroke="#BE5B48" stroke-width="5" stroke-linecap="round"/>
+  <text x="723" y="492" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">交互门槛</text>
+  <text x="723" y="548" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="16">授权、配置与提示词</text>
+  <path d="M882 412H1010" stroke="#BE5B48" stroke-width="4" stroke-linecap="round"/>
+  <path d="M991 393L1012 412L991 431" fill="none" stroke="#BE5B48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1080" cy="383" r="56" fill="#DDE8E1" stroke="#557D70" stroke-width="3"/>
+  <path d="M1054 389L1074 409L1108 366" fill="none" stroke="#557D70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1080" y="482" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">自然协作</text>
+  <text x="1080" y="511" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15">像日常沟通一样简单</text>
+  <text x="600" y="622" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">打通权限边界，也让交互真正变简单</text>
+</svg>

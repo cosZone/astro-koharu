@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">熟练用户与尚未跨过 AI 门槛的人面对不同问题</title>
+  <desc id="desc">熟练用户已有 API、脚本和专业工具；初次用户更容易卡在提问、校验和授权环节。</desc>
+  <rect width="1200" height="680" rx="28" fill="#F4F0E7"/>
+  <text x="72" y="64" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" letter-spacing="2">05  /  产品下沉的断层</text>
+  <text x="72" y="122" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="38" font-weight="700">同一款产品，面对两种不同的门槛</text>
+  <path d="M600 174V558" stroke="#D9D3C7" stroke-width="2" stroke-dasharray="6 10"/>
+  <text x="110" y="205" fill="#557D70" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700">已经会用 AI 的人</text>
+  <text x="110" y="250" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700">手里早有一套工具链</text>
+  <circle cx="188" cy="365" r="57" fill="#23364A"/>
+  <circle cx="188" cy="346" r="17" fill="#F3D8CF"/>
+  <path d="M151 399C157 372 219 372 225 399" fill="#DDE8E1"/>
+  <path d="M245 365H310M310 365L355 300M310 365L355 365M310 365L355 430" fill="none" stroke="#557D70" stroke-width="3"/>
+  <rect x="355" y="269" width="150" height="58" rx="13" fill="#DDE8E1"/>
+  <rect x="355" y="336" width="150" height="58" rx="13" fill="#E8DDBF"/>
+  <rect x="355" y="403" width="150" height="58" rx="13" fill="#F3D8CF"/>
+  <text x="430" y="306" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700">Codex 等工具</text>
+  <text x="430" y="373" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="18">脚本与自动化</text>
+  <text x="430" y="440" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="18">API 工作流</text>
+  <text x="695" y="205" fill="#BE5B48" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700">还没跨过使用门槛的人</text>
+  <text x="695" y="250" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700">先要知道怎么开始</text>
+  <path d="M735 452V330H1090V452" fill="none" stroke="#C8C1B4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M851 452V375M963 452V340" stroke="#BE5B48" stroke-width="12" stroke-linecap="round"/>
+  <path d="M830 376H872M942 340H984" stroke="#BE5B48" stroke-width="5" stroke-linecap="round"/>
+  <rect x="704" y="280" width="138" height="54" rx="27" fill="#F3D8CF"/>
+  <rect x="855" y="280" width="138" height="54" rx="27" fill="#E8DDBF"/>
+  <rect x="1006" y="280" width="138" height="54" rx="27" fill="#E2DFD6"/>
+  <text x="773" y="314" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">怎么提问</text>
+  <text x="924" y="314" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">如何校验</text>
+  <text x="1075" y="314" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">授权与登录</text>
+  <path d="M730 486H1090" stroke="#D9D3C7" stroke-width="2"/>
+  <text x="910" y="525" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">包装变友好，还不足以消除使用门槛</text>
+  <rect x="360" y="548" width="480" height="54" rx="27" fill="#23364A"/>
+  <text x="600" y="582" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">会用的人已有流程；初次用户仍需越过入口</text>
+</svg>

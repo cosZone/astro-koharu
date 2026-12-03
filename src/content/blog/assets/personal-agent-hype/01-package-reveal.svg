@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">换了包装，Agent 的能力零件仍然熟悉</title>
+  <desc id="desc">模型、工具调用、任务拆解和记忆被装进 Personal Agent 的新产品外壳中。</desc>
+  <rect width="1200" height="680" rx="28" fill="#F4F0E7"/>
+  <path d="M56 92H1144" stroke="#D9D3C7" stroke-width="2"/>
+  <text x="72" y="64" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" letter-spacing="2">01  /  外层包装与底层能力</text>
+  <text x="72" y="145" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="38" font-weight="700">换了名字，零件还是那些零件</text>
+  <text x="76" y="210" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="19">熟悉的能力组合</text>
+  <path d="M170 285L300 240L390 315L295 400Z" fill="#E5E0D5" stroke="#23364A" stroke-width="3"/>
+  <circle cx="170" cy="285" r="58" fill="#FFFDF8" stroke="#23364A" stroke-width="3"/>
+  <circle cx="300" cy="240" r="58" fill="#DDE8E1" stroke="#557D70" stroke-width="3"/>
+  <circle cx="390" cy="315" r="58" fill="#F3D8CF" stroke="#BE5B48" stroke-width="3"/>
+  <circle cx="295" cy="400" r="58" fill="#E8DDBF" stroke="#B58E41" stroke-width="3"/>
+  <text x="170" y="292" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">模型</text>
+  <text x="300" y="247" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">工具调用</text>
+  <text x="390" y="322" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">任务拆解</text>
+  <text x="295" y="407" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">记忆</text>
+  <text x="270" y="500" text-anchor="middle" fill="#687381" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">Agent 架构与工具链</text>
+  <path d="M495 325C555 325 570 325 625 325" fill="none" stroke="#BE5B48" stroke-width="5" stroke-linecap="round"/>
+  <path d="M606 306L628 325L606 344" fill="none" stroke="#BE5B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="290" text-anchor="middle" fill="#BE5B48" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700">重新包装</text>
+  <path d="M700 225L875 155L1080 225L905 295Z" fill="#D87660" stroke="#23364A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M700 225V445L905 530V295Z" fill="#FFFDF8" stroke="#23364A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M905 295L1080 225V445L905 530Z" fill="#E7E0D2" stroke="#23364A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M835 181L1014 252" stroke="#F6C9B9" stroke-width="3"/>
+  <rect x="765" y="330" width="245" height="110" rx="14" fill="#23364A"/>
+  <text x="887" y="374" text-anchor="middle" fill="#FFFDF8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" letter-spacing="1">PERSONAL AGENT</text>
+  <text x="887" y="410" text-anchor="middle" fill="#DDE8E1" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="17">新的产品外壳</text>
+  <text x="890" y="583" text-anchor="middle" fill="#23364A" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">产品形态转向 ≠ 技术代际跃迁</text>
+  <circle cx="1090" cy="130" r="7" fill="#BE5B48"/>
+  <circle cx="1115" cy="130" r="7" fill="#B58E41"/>
+  <circle cx="1140" cy="130" r="7" fill="#557D70"/>
+</svg>
