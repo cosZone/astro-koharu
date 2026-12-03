@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Muse 上线后的早期采用数据</title>
+  <desc id="desc">Meta 报告美国和加拿大超过一千万用户设置 Muse；Sensor Tower 估算其美国下载、日活与十四日留存。来源与统计口径不同。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #263b35; }
+    .muted { fill: #687a74; }
+    .small { font-size: 16px; }
+    .label { font-size: 21px; font-weight: 700; }
+    .number { font-size: 34px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="640" fill="#f7f6ef"/>
+  <text x="64" y="62" font-size="31" font-weight="700">早期采用说明有人愿意试用</text>
+  <text x="64" y="96" class="muted" font-size="18">不同来源报告的指标不能直接互换，也不能单独代表长期价值。</text>
+  <rect x="64" y="144" width="1072" height="134" rx="22" fill="#e5f0eb" stroke="#b7d1c6" stroke-width="2"/>
+  <text x="98" y="188" class="muted small" font-weight="700">Meta · 2026 年第三季度财报电话会</text>
+  <text x="98" y="238" class="number" fill="#347563">1000 万+</text>
+  <text x="300" y="228" class="label">美国和加拿大用户已设置 Muse</text>
+  <text x="300" y="254" class="muted small">公司披露的产品采用数据</text>
+  <text x="100" y="332" class="muted small" font-weight="700">Sensor Tower 估算 · 美国市场 · 上线后约 40 天</text>
+  <rect x="64" y="356" width="338" height="146" rx="20" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <rect x="431" y="356" width="338" height="146" rx="20" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <rect x="798" y="356" width="338" height="146" rx="20" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <text x="98" y="404" class="number" fill="#cf8053">1020 万</text>
+  <text x="98" y="440" class="label">下载量估算</text>
+  <text x="98" y="473" class="muted small">美国市场累计下载</text>
+  <text x="465" y="404" class="number" fill="#347563">约 250 万</text>
+  <text x="465" y="440" class="label">日活估算</text>
+  <text x="465" y="473" class="muted small">2026 年 10 月 16 日</text>
+  <text x="832" y="404" class="number" fill="#8a7140">23%</text>
+  <text x="832" y="440" class="label">14 日留存估算</text>
+  <text x="832" y="473" class="muted small">Sensor Tower 统计口径</text>
+  <text x="600" y="560" text-anchor="middle" class="muted" font-size="17">来源：Meta 财报电话会；TechCrunch 转述 Sensor Tower 估算。设置、下载、日活和留存各自代表不同指标。</text>
+</svg>

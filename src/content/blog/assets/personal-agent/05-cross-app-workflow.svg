@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">跨应用任务中的授权、检查与执行节点</title>
+  <desc id="desc">Agent 从不同应用获得信息后，先整理为待办方案，重要的外部操作需要用户确认再执行。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#60716c"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #263b35; }
+    .muted { fill: #687a74; }
+    .small { font-size: 16px; }
+    .label { font-size: 21px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="640" fill="#f7f6ef"/>
+  <text x="64" y="62" font-size="31" font-weight="700">跨应用工作流里，权限和确认都不能省略</text>
+  <text x="64" y="96" class="muted" font-size="18">读取信息与替用户发出操作，风险不同，流程也应该不同。</text>
+
+  <rect x="64" y="180" width="190" height="210" rx="22" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <text x="159" y="224" text-anchor="middle" class="label">应用信息</text>
+  <rect x="94" y="250" width="130" height="38" rx="10" fill="#e5f0eb"/><text x="159" y="276" text-anchor="middle" class="small">邮件</text>
+  <rect x="94" y="300" width="130" height="38" rx="10" fill="#e8edf5"/><text x="159" y="326" text-anchor="middle" class="small">日历</text>
+  <rect x="94" y="350" width="130" height="24" rx="10" fill="#f8e9dc"/><text x="159" y="368" text-anchor="middle" font-size="14">聊天</text>
+  <path d="M254 286 H326" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="334" y="180" width="190" height="210" rx="22" fill="#e8edf5" stroke="#c6d0e0" stroke-width="2"/>
+  <text x="429" y="224" text-anchor="middle" class="label">授权范围</text>
+  <text x="429" y="272" text-anchor="middle" class="muted small">允许读取哪些内容</text>
+  <text x="429" y="304" text-anchor="middle" class="muted small">允许使用到何时</text>
+  <text x="429" y="348" text-anchor="middle" fill="#347563" class="small" font-weight="700">可查看 · 可撤销</text>
+  <path d="M524 286 H596" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="604" y="180" width="190" height="210" rx="22" fill="#f3eee0" stroke="#ddd2ad" stroke-width="2"/>
+  <text x="699" y="224" text-anchor="middle" class="label">待办方案</text>
+  <text x="699" y="272" text-anchor="middle" class="muted small">检查时间冲突</text>
+  <text x="699" y="304" text-anchor="middle" class="muted small">列出准备操作</text>
+  <text x="699" y="348" text-anchor="middle" class="muted small">说明信息来源</text>
+  <path d="M794 286 H866" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="874" y="180" width="262" height="210" rx="22" fill="#e5f0eb" stroke="#b7d1c6" stroke-width="2"/>
+  <text x="1005" y="224" text-anchor="middle" class="label">确认后执行</text>
+  <text x="1005" y="272" text-anchor="middle" class="muted small">发送邀请</text>
+  <text x="1005" y="304" text-anchor="middle" class="muted small">预订或提交</text>
+  <text x="1005" y="348" text-anchor="middle" class="muted small">保留操作记录</text>
+  <rect x="300" y="446" width="600" height="54" rx="27" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <text x="600" y="481" text-anchor="middle" class="small">查看内容 → 生成建议 → 用户确认 → 外部操作</text>
+  <text x="600" y="554" text-anchor="middle" class="muted" font-size="17">权限越大，越需要清楚的边界和可追溯记录。</text>
+</svg>

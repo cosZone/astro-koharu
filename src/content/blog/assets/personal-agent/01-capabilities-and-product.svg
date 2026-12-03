@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">从 Agent 能力到 Personal Agent 产品</title>
+  <desc id="desc">模型、工具、上下文和权限共同组成 Agent 能力，产品需要把它们组织成用户可以理解和控制的体验。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#60716c"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#31423b" flood-opacity=".09"/></filter>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #263b35; }
+    .muted { fill: #687a74; }
+    .small { font-size: 17px; }
+    .label { font-size: 23px; font-weight: 700; }
+    .card { stroke-width: 2; }
+  </style>
+  <rect width="1200" height="640" fill="#f7f6ef"/>
+  <text x="64" y="62" font-size="31" font-weight="700">从 Agent 能力到 Personal Agent 产品</text>
+  <text x="64" y="96" class="muted" font-size="18">基础组件早已出现，产品要把它们变成可理解、可授权、可检查的日常体验。</text>
+  <g filter="url(#shadow)">
+    <rect x="64" y="156" width="480" height="352" rx="24" fill="#fff" stroke="#d9dfd8" class="card"/>
+    <rect x="656" y="156" width="480" height="352" rx="24" fill="#fff" stroke="#d9dfd8" class="card"/>
+  </g>
+  <text x="96" y="202" class="muted small" font-weight="700">能力组件</text>
+  <rect x="96" y="230" width="188" height="88" rx="16" fill="#e5f0eb" stroke="#b7d1c6" stroke-width="2"/>
+  <text x="190" y="267" text-anchor="middle" class="label">模型</text>
+  <text x="190" y="294" text-anchor="middle" class="muted small">理解与生成</text>
+  <rect x="324" y="230" width="188" height="88" rx="16" fill="#f8e9dc" stroke="#e3c5aa" stroke-width="2"/>
+  <text x="418" y="267" text-anchor="middle" class="label">工具</text>
+  <text x="418" y="294" text-anchor="middle" class="muted small">浏览器与应用</text>
+  <rect x="96" y="344" width="188" height="88" rx="16" fill="#e8edf5" stroke="#c6d0e0" stroke-width="2"/>
+  <text x="190" y="381" text-anchor="middle" class="label">记忆</text>
+  <text x="190" y="408" text-anchor="middle" class="muted small">跨会话信息</text>
+  <rect x="324" y="344" width="188" height="88" rx="16" fill="#f3eee0" stroke="#ddd2ad" stroke-width="2"/>
+  <text x="418" y="381" text-anchor="middle" class="label">权限</text>
+  <text x="418" y="408" text-anchor="middle" class="muted small">用户授权范围</text>
+  <text x="96" y="472" class="muted small">组件提供能力，彼此组合仍要经过设计。</text>
+  <path d="M558 332 H632" stroke="#60716c" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="596" y="307" text-anchor="middle" class="muted small">产品化</text>
+  <text x="688" y="202" class="muted small" font-weight="700">用户体验</text>
+  <circle cx="896" cy="330" r="88" fill="#347563"/>
+  <text x="896" y="323" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">个人</text>
+  <text x="896" y="358" text-anchor="middle" fill="#fff" font-size="21">Agent</text>
+  <rect x="690" y="240" width="132" height="58" rx="29" fill="#e5f0eb" stroke="#b7d1c6" stroke-width="2"/>
+  <text x="756" y="276" text-anchor="middle" class="small">交代目标</text>
+  <rect x="970" y="240" width="132" height="58" rx="29" fill="#f8e9dc" stroke="#e3c5aa" stroke-width="2"/>
+  <text x="1036" y="276" text-anchor="middle" class="small">执行任务</text>
+  <rect x="690" y="380" width="132" height="58" rx="29" fill="#e8edf5" stroke="#c6d0e0" stroke-width="2"/>
+  <text x="756" y="416" text-anchor="middle" class="small">查看记录</text>
+  <rect x="970" y="380" width="132" height="58" rx="29" fill="#f3eee0" stroke="#ddd2ad" stroke-width="2"/>
+  <text x="1036" y="416" text-anchor="middle" class="small">撤销权限</text>
+  <path d="M822 270 L843 288 M970 270 L948 288 M822 409 L843 380 M970 409 L948 380" stroke="#9aa9a2" stroke-width="2"/>
+  <text x="600" y="570" text-anchor="middle" class="muted" font-size="17">零件已有多年，组合方式和日常使用体验仍然决定产品价值。</text>
+</svg>

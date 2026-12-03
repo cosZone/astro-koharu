@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 如何跟进长期目标</title>
+  <desc id="desc">个人目标需要转成小步骤，结合实际进度和用户反馈更新计划，必要时先询问再调整。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#60716c"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #263b35; }
+    .muted { fill: #687a74; }
+    .small { font-size: 17px; }
+    .label { font-size: 22px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="640" fill="#f7f6ef"/>
+  <text x="64" y="62" font-size="31" font-weight="700">长期目标要经过反馈，才能进入日常</text>
+  <text x="64" y="96" class="muted" font-size="18">一条计划不是写下就算完成，执行情况会不断改变下一步。</text>
+  <rect x="64" y="210" width="204" height="126" rx="20" fill="#e8edf5" stroke="#c6d0e0" stroke-width="2"/>
+  <text x="166" y="258" text-anchor="middle" class="label">长期目标</text>
+  <text x="166" y="291" text-anchor="middle" class="muted small">例如准备考试</text>
+  <path d="M268 272 H326" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="334" y="210" width="204" height="126" rx="20" fill="#e5f0eb" stroke="#b7d1c6" stroke-width="2"/>
+  <text x="436" y="258" text-anchor="middle" class="label">拆成步骤</text>
+  <text x="436" y="291" text-anchor="middle" class="muted small">本周学习安排</text>
+  <path d="M538 272 H596" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="604" y="210" width="204" height="126" rx="20" fill="#f8e9dc" stroke="#e3c5aa" stroke-width="2"/>
+  <text x="706" y="258" text-anchor="middle" class="label">观察进度</text>
+  <text x="706" y="291" text-anchor="middle" class="muted small">完成、延迟或暂停</text>
+  <path d="M808 272 H866" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="874" y="210" width="262" height="126" rx="20" fill="#f3eee0" stroke="#ddd2ad" stroke-width="2"/>
+  <text x="1005" y="258" text-anchor="middle" class="label">询问并调整</text>
+  <text x="1005" y="291" text-anchor="middle" class="muted small">用户决定新的节奏</text>
+  <path d="M1005 356 C1005 448 440 448 436 356" fill="none" stroke="#cf8053" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrow)"/>
+  <rect x="578" y="410" width="300" height="48" rx="24" fill="#f8e9dc"/>
+  <text x="728" y="441" text-anchor="middle" class="small">新情况成为下一轮反馈</text>
+  <text x="600" y="546" text-anchor="middle" class="muted" font-size="17">可靠的跟进包括适时停下，确认目标是否已经改变。</text>
+</svg>

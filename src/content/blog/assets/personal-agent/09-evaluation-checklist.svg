@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">评估 Personal Agent 是否可靠的观察清单</title>
+  <desc id="desc">观察长期跟进、记忆纠错、权限限制、操作撤回和持续成本，判断个人 Agent 是否适合日常使用。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #263b35; }
+    .muted { fill: #687a74; }
+    .small { font-size: 18px; }
+    .label { font-size: 23px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="640" fill="#f7f6ef"/>
+  <text x="64" y="62" font-size="31" font-weight="700">看长期使用，别只看发布会和下载量</text>
+  <text x="64" y="96" class="muted" font-size="18">这五个问题，比一句“它很懂我”更容易验证。</text>
+  <rect x="78" y="142" width="1044" height="382" rx="24" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <g fill="none" stroke="#347563" stroke-width="4">
+    <circle cx="138" cy="210" r="21"/><path d="M127 210 L135 218 L151 200"/>
+    <circle cx="138" cy="276" r="21"/><path d="M127 276 L135 284 L151 266"/>
+    <circle cx="138" cy="342" r="21"/><path d="M127 342 L135 350 L151 332"/>
+    <circle cx="138" cy="408" r="21"/><path d="M127 408 L135 416 L151 398"/>
+    <circle cx="138" cy="474" r="21"/><path d="M127 474 L135 482 L151 464"/>
+  </g>
+  <text x="188" y="218" class="label">能否连续数月跟进一件事？</text>
+  <text x="188" y="284" class="label">记忆出错后，用户能否纠正？</text>
+  <text x="188" y="350" class="label">应用权限能否按任务限制？</text>
+  <text x="188" y="416" class="label">关键操作能否确认、撤销和追溯？</text>
+  <text x="188" y="482" class="label">日常使用的费用和服务是否可持续？</text>
+  <path d="M843 184 V480" stroke="#e0e5df" stroke-width="2"/>
+  <rect x="880" y="218" width="198" height="88" rx="18" fill="#e5f0eb"/>
+  <text x="979" y="256" text-anchor="middle" class="small" font-weight="700">有证据再相信</text>
+  <text x="979" y="284" text-anchor="middle" class="muted" font-size="15">实际任务与用户控制</text>
+  <rect x="880" y="340" width="198" height="88" rx="18" fill="#f8e9dc"/>
+  <text x="979" y="378" text-anchor="middle" class="small" font-weight="700">持续观察</text>
+  <text x="979" y="406" text-anchor="middle" class="muted" font-size="15">留存、错误与返工</text>
+  <text x="600" y="574" text-anchor="middle" class="muted" font-size="17">当它能稳定完成具体工作，Personal Agent 才从愿景走进日常。</text>
+</svg>

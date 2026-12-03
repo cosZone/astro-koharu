@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">单次任务 Agent 与持续个人助理的工作范围</title>
+  <desc id="desc">单次任务围绕一个清晰请求完成一轮工作，个人助理则尝试在多个时间点跟进同一个目标并根据新信息调整。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#60716c"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #263b35; }
+    .muted { fill: #687a74; }
+    .small { font-size: 17px; }
+    .label { font-size: 22px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="640" fill="#f7f6ef"/>
+  <text x="64" y="62" font-size="31" font-weight="700">工作范围从一次请求延伸到持续跟进</text>
+  <text x="64" y="96" class="muted" font-size="18">Personal Agent 的挑战，来自任务跨度变长，以及中途变化不断出现。</text>
+  <rect x="64" y="150" width="470" height="350" rx="24" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <text x="98" y="198" class="muted small" font-weight="700">单次任务</text>
+  <rect x="106" y="260" width="150" height="112" rx="18" fill="#e5f0eb" stroke="#b7d1c6" stroke-width="2"/>
+  <text x="181" y="306" text-anchor="middle" class="label">明确请求</text>
+  <text x="181" y="338" text-anchor="middle" class="muted small">修复报错</text>
+  <path d="M256 316 H326" stroke="#60716c" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="332" y="260" width="150" height="112" rx="18" fill="#f8e9dc" stroke="#e3c5aa" stroke-width="2"/>
+  <text x="407" y="306" text-anchor="middle" class="label">完成交付</text>
+  <text x="407" y="338" text-anchor="middle" class="muted small">一次结果</text>
+  <text x="98" y="442" class="muted small">输入清楚，范围有限，结束点明确。</text>
+  <path d="M556 326 H625" stroke="#60716c" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="590" y="301" text-anchor="middle" class="muted small">延长时间</text>
+  <rect x="666" y="150" width="470" height="350" rx="24" fill="#fff" stroke="#d9dfd8" stroke-width="2"/>
+  <text x="700" y="198" class="muted small" font-weight="700">持续目标</text>
+  <path d="M730 308 C790 248 840 248 890 308 S990 368 1062 286" fill="none" stroke="#347563" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="730" cy="308" r="16" fill="#347563"/>
+  <circle cx="840" cy="276" r="16" fill="#cf8053"/>
+  <circle cx="946" cy="330" r="16" fill="#d5ad4e"/>
+  <circle cx="1062" cy="286" r="16" fill="#347563"/>
+  <text x="730" y="352" text-anchor="middle" class="small">定目标</text>
+  <text x="840" y="238" text-anchor="middle" class="small">看进度</text>
+  <text x="946" y="376" text-anchor="middle" class="small">遇变化</text>
+  <text x="1062" y="238" text-anchor="middle" class="small">再调整</text>
+  <rect x="700" y="416" width="400" height="48" rx="24" fill="#e8edf5"/>
+  <text x="900" y="447" text-anchor="middle" class="muted small">连续性需要记忆、反馈和适时询问</text>
+  <text x="600" y="570" text-anchor="middle" class="muted" font-size="17">时间越长，越需要区分用户目标、临时变化和新的决定。</text>
+</svg>
