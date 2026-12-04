@@ -59,6 +59,7 @@ export default function Twikoo() {
         baseStyles ??= document.head.querySelector<HTMLStyleElement>('style[data-twikoo]');
         if (!container.isConnected) return;
         if (baseStyles && !baseStyles.isConnected) document.head.appendChild(baseStyles);
+        const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
         await init({
           envId: config.envId,
           el: container,
@@ -67,7 +68,7 @@ export default function Twikoo() {
           lang: config.lang ?? getHtmlLang(locale),
           // twikoo 2.x lazy-loads non-built-in locales from `${localeBaseUrl}/locales/<lang>.js`;
           // the shards are served by the twikoo-locales Vite plugin.
-          localeBaseUrl: `${import.meta.env.BASE_URL}twikoo`,
+          localeBaseUrl: `${baseUrl}twikoo`,
         });
         if (active) setStatus('ready');
       } catch (error) {

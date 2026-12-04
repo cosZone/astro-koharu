@@ -1,90 +1,133 @@
-/* Twikoo comment system theme overrides
- * Twikoo uses hardcoded colors with no CSS variables or built-in dark mode.
+/* Twikoo 2.x comment system theme overrides
+ * Twikoo uses hardcoded colors (#409eff) with no CSS variables or html.dark support.
  * We override key colors to match blog theme and provide dark mode support.
  * Pattern mirrors waline.css.
  */
 
 /* === Light mode: override Twikoo's default blue (#409eff) with blog theme color === */
-.tk-comments-container .tk-submit .tk-row .tk-btn,
-.tk-comments-container a {
+.twikoo .tk-action-link,
+.twikoo .tk-action-icon,
+.twikoo .tk-button--text,
+.twikoo a {
   color: #e9546b;
 }
 
-.tk-comments-container .tk-submit .tk-row .tk-btn:hover,
-.tk-comments-container a:hover {
+.twikoo .tk-action-link:hover,
+.twikoo .tk-button--text:hover,
+.twikoo .tk-input-group__append .tk-button:hover,
+.twikoo a:hover {
   color: #ed788c;
 }
 
-.tk-comments-container .tk-submit .tk-row .tk-btn.tk-send-btn {
+.twikoo .tk-button--primary {
   background-color: #e9546b;
   border-color: #e9546b;
   color: #fff;
 }
 
-.tk-comments-container .tk-submit .tk-row .tk-btn.tk-send-btn:hover {
+.twikoo .tk-button--primary:not(.is-disabled):hover,
+.twikoo .tk-button--primary:not(.is-disabled):focus {
   background-color: #ed788c;
   border-color: #ed788c;
+  color: #fff;
+}
+
+.twikoo .tk-button--primary:not(.is-disabled):active {
+  background-color: #d9435b;
+  border-color: #d9435b;
+  color: #fff;
+}
+
+.twikoo .tk-button--primary.is-disabled,
+.twikoo .tk-button--primary.is-disabled:hover,
+.twikoo .tk-button--primary.is-disabled:focus,
+.twikoo .tk-button--primary.is-disabled:active {
+  background-color: #e9546b80;
+  border-color: transparent;
+  color: #ffffffa1;
+}
+
+.twikoo .tk-input__inner:focus {
+  border-color: #e9546b;
+}
+
+.twikoo .tk-loading-spinner .path {
+  stroke: #e9546b;
 }
 
 /* === Dark mode === */
-html.dark .tk-comments-container {
+html.dark .twikoo {
   color: #c8c8c8;
 }
 
-html.dark .tk-comments-container .tk-meta-input .el-input .el-input__inner,
-html.dark .tk-comments-container .tk-content,
-html.dark .tk-comments-container .tk-main .tk-nick {
+html.dark .twikoo .tk-input .tk-input__inner,
+html.dark .twikoo .tk-content,
+html.dark .twikoo .tk-main .tk-nick {
   color: #c8c8c8;
 }
 
-html.dark .tk-comments-container .tk-meta-input .el-input .el-input__inner {
+html.dark .twikoo .tk-input .tk-input__inner {
   background-color: transparent;
   border-color: #444;
 }
 
-html.dark .tk-comments-container .tk-icon {
+html.dark .twikoo .tk-input .tk-input__inner:focus {
+  border-color: #ed788c;
+}
+
+html.dark .twikoo .tk-icon {
   filter: invert(0.8);
 }
 
-html.dark .tk-comments-container a {
+html.dark .twikoo .tk-action-link,
+html.dark .twikoo .tk-action-icon,
+html.dark .twikoo .tk-button--text,
+html.dark .twikoo a {
   color: #ed788c;
 }
 
-html.dark .tk-comments-container a:hover {
+html.dark .twikoo .tk-action-link:hover,
+html.dark .twikoo .tk-button--text:hover,
+html.dark .twikoo .tk-input-group__append .tk-button:hover,
+html.dark .twikoo a:hover {
   color: #f09aab;
 }
 
-html.dark .tk-comments-container .tk-submit .tk-row .tk-btn.tk-send-btn {
+html.dark .twikoo .tk-button--primary {
   background-color: #ed788c;
   border-color: #ed788c;
 }
 
-html.dark .tk-comments-container .tk-submit .tk-row .tk-btn.tk-send-btn:hover {
+html.dark .twikoo .tk-button--primary:not(.is-disabled):hover,
+html.dark .twikoo .tk-button--primary:not(.is-disabled):focus {
   background-color: #f09aab;
   border-color: #f09aab;
 }
 
-html.dark .tk-comments-container .tk-admin-warn {
+html.dark .twikoo .tk-button--primary.is-disabled,
+html.dark .twikoo .tk-button--primary.is-disabled:hover,
+html.dark .twikoo .tk-button--primary.is-disabled:focus,
+html.dark .twikoo .tk-button--primary.is-disabled:active {
+  background-color: #ed788c80;
+  border-color: transparent;
+}
+
+html.dark .twikoo .tk-loading-spinner .path {
+  stroke: #ed788c;
+}
+
+html.dark .twikoo .tk-admin-warn {
   background-color: #2a2a2a;
   border-color: #444;
   color: #c8c8c8;
 }
 
-html.dark .tk-comments-container .tk-extras {
+html.dark .twikoo .tk-extras {
   color: #888;
 }
 
-html.dark .tk-comments-container .tk-action-icon {
-  filter: invert(0.7);
-}
-
-/* === Loading spinner === */
-#tcomment .el-loading-spinner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: unset;
-  width: unset;
-  margin-top: unset;
+html.dark .twikoo .OwO .OwO-body {
+  background-color: #2a2a2a;
+  border-color: #444;
+  color: #c8c8c8;
 }

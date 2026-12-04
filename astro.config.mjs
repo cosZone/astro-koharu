@@ -155,15 +155,19 @@ const markdownEntities = markdownRequire.resolve('decode-named-character-referen
 // so serve the shards from node_modules in dev and emit them into the build output.
 function twikooLocales() {
   const localesDir = path.join(path.dirname(configRequire.resolve('twikoo')), 'locales');
-  const urlPrefix = '/twikoo/locales/';
+  let urlPrefix = '/twikoo/locales/';
 
   return {
     name: 'twikoo-locales',
+    configResolved(config) {
+      const normalizedBase = config.base.endsWith('/') ? config.base : `${config.base}/`;
+      urlPrefix = `${normalizedBase}twikoo/locales/`;
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const pathname = req.url?.split('?')[0];
         if (!pathname?.startsWith(urlPrefix)) return next();
-        const file = path.basename(pathname);
+        const file = pathname.slice(urlPrefix.length);
         if (!/^[A-Za-z0-9-]+\.js$/.test(file)) return next();
         const filePath = path.join(localesDir, file);
         if (!fs.existsSync(filePath)) return next();
@@ -345,7 +349,14 @@ export default defineConfig({
       // reject, dropping every scroll-driven animation. Minify for Tailwind v4's browser floor.
       cssTarget: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
     },
-    plugins: [...(isAnalyze ? [Sonda({ open: false })] : []), yaml(), conditionalSnowfall(), svgr(), tailwindcss(), twikooLocales()],
+    plugins: [
+      ...(isAnalyze ? [Sonda({ open: false })] : []),
+      yaml(),
+      conditionalSnowfall(),
+      svgr(),
+      tailwindcss(),
+      twikooLocales(),
+    ],
     resolve: {
       alias: {
         'hast-util-from-html-isomorphic': katexHtmlParser,
