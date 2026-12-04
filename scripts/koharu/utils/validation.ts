@@ -185,15 +185,34 @@ function parseBackupManifest(
   };
 }
 
-function normalizeArchiveEntry(entry: string): string {
-  return entry.replace(/^\.\//, '').replace(/\/$/, '');
+export function normalizeArchiveEntry(entry: string): string {
+  return entry
+    .replace(/\r$/, '')
+    .replaceAll('\\', '/')
+    .replace(/^(?:\.\/)+/, '')
+    .replace(/\/+$/, '');
 }
 
-function assertManifestMatchesArchive(manifest: ValidatedBackupManifest, rawEntries: string[], archivePath: string): void {
+function isDirectoryEntry(entry: string): boolean {
+  const trimmed = entry.replace(/\r$/, '');
+  return trimmed.endsWith('/') || trimmed.endsWith('\\');
+}
+
+export function assertManifestMatchesArchive(
+  manifest: ValidatedBackupManifest,
+  rawEntries: string[],
+  archivePath: string,
+): void {
   const entries = rawEntries.map((raw) => ({ raw, path: normalizeArchiveEntry(raw) }));
   const manifestEntries = entries.filter((entry) => entry.path === 'manifest.json');
-  if (manifestEntries.length !== 1 || manifestEntries[0].raw.endsWith('/')) {
-    throw new Error(`备份必须且只能包含一个 manifest.json: ${archivePath}`);
+  if (manifestEntries.length === 0) {
+    throw new Error(`备份归档列表中未找到 manifest.json（可能是归档格式异常或路径不规范）: ${archivePath}`);
+  }
+  if (manifestEntries.length > 1) {
+    throw new Error(`备份包含多个 manifest.json（${manifestEntries.length} 个）: ${archivePath}`);
+  }
+  if (isDirectoryEntry(manifestEntries[0].raw)) {
+    throw new Error(`备份中的 manifest.json 不能是目录: ${archivePath}`);
   }
 
   const presentDestinations = Object.entries(manifest.files)
@@ -213,7 +232,7 @@ function assertManifestMatchesArchive(manifest: ValidatedBackupManifest, rawEntr
       (destination) => entry.path === destination || entry.path.startsWith(`${destination}/`),
     );
     const isParentDirectory =
-      entry.raw.endsWith('/') && presentDestinations.some((destination) => destination.startsWith(`${entry.path}/`));
+      isDirectoryEntry(entry.raw) && presentDestinations.some((destination) => destination.startsWith(`${entry.path}/`));
     if (!belongsToDeclaredItem && !isParentDirectory) {
       throw new Error(`备份包含 manifest 未声明的内容: ${entry.path}`);
     }
@@ -222,7 +241,8 @@ function assertManifestMatchesArchive(manifest: ValidatedBackupManifest, rawEntr
 
 function validateBackupArchiveContents(archivePath: string, diagnosticPath = archivePath): ValidatedBackupArchive {
   const entries = tarList(archivePath);
-  const rawManifest = tarExtractManifest(archivePath);
+  const manifestEntry = entries.find((entry) => normalizeArchiveEntry(entry) === 'manifest.json' && !isDirectoryEntry(entry));
+  const rawManifest = tarExtractManifest(archivePath, manifestEntry);
   if (!rawManifest) {
     throw new Error(`备份缺少 manifest.json: ${diagnosticPath}`);
   }
