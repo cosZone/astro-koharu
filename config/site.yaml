@@ -697,7 +697,7 @@ navigation:
 #     recaptchaV3Key: reCAPTCHA v3 Key (可选)
 #     turnstileKey: Cloudflare Turnstile Key (可选)
 #     locale: 自定义语言显示 (可选)
-  # twikoo:
+  # twikoo: (需搭配 Twikoo 2.x 服务端，Node.js 20+，前后端大版本需保持一致)
     # envId: # Twikoo 环境 ID (腾讯云) 或 Vercel 环境地址 (必填)
     # region: # 环境地域，默认为 ap-shanghai
     # path: # 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
@@ -755,7 +755,7 @@ comment:
   #   # turnstileKey: ''               # Cloudflare Turnstile Key (可选)
   #   # locale:                        # 自定义语言显示 (可选)
   #   #   placeholder: '请留言...'      # 自定义输入框占位文本
-  twikoo:
+  twikoo: # 需搭配 Twikoo 2.x 服务端 (Node.js 20+)，前后端大版本需保持一致
     envId: https://your-twikoo.vercel.app  # Twikoo 环境 ID (腾讯云) 或 Vercel 环境地址 (必填)
     # region: ap-shanghai              # 环境地域，默认为 ap-shanghai
     # path: location.pathname          # 用于区分不同文章的自定义 js 路径
