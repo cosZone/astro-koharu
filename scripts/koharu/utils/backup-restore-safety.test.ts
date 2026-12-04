@@ -8,8 +8,14 @@ import { BACKUP_ITEMS, BACKUP_SCHEMA_VERSION, createWorkspace, type KoharuWorksp
 import { getBackupList, getRestorableBackupList } from './backup';
 import { validateBackupSource } from './backup-operations';
 import { getRestorePreview, restoreBackup } from './restore-operations';
-import { tarCreate, tarExtract } from './tar';
-import { validateBackupArchive, withValidatedBackupArchiveSnapshot } from './validation';
+import { parseTarOutputLines, tarCreate, tarExtract } from './tar';
+import {
+  assertManifestMatchesArchive,
+  normalizeArchiveEntry,
+  type ValidatedBackupManifest,
+  validateBackupArchive,
+  withValidatedBackupArchiveSnapshot,
+} from './validation';
 
 /** Every test runs against a throwaway workspace so the project's real backups are never touched. */
 function createTestWorkspace(prefix: string): KoharuWorkspace {
@@ -410,4 +416,42 @@ test('a commit failure rolls back targets already switched to restored candidate
     fs.rmSync(stage, { recursive: true, force: true });
     removeWorkspace(workspace);
   }
+});
+
+test('tar output parsing and manifest matching handle Windows CRLF and backslashes', () => {
+  assert.deepEqual(parseTarOutputLines('./\r\n./manifest.json\r\n./content/blog/post.md\r\n\r\n'), [
+    './',
+    './manifest.json',
+    './content/blog/post.md',
+  ]);
+  assert.equal(normalizeArchiveEntry('./manifest.json\r'), 'manifest.json');
+  assert.equal(normalizeArchiveEntry('.\\manifest.json\r'), 'manifest.json');
+  assert.equal(normalizeArchiveEntry('.\\content\\blog\\post.md\r'), 'content/blog/post.md');
+
+  const manifest: ValidatedBackupManifest = {
+    name: MANIFEST_NAME,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    type: 'basic',
+    files: Object.fromEntries(
+      BACKUP_ITEMS.filter((item) => item.required).map((item) => [item.dest, item.dest === 'content/blog']),
+    ),
+  };
+
+  assert.doesNotThrow(() =>
+    assertManifestMatchesArchive(
+      manifest,
+      ['.\\\r', '.\\manifest.json\r', '.\\content\\\r', '.\\content\\blog\\\r', '.\\content\\blog\\post.md\r'],
+      'backup-win.tar.gz',
+    ),
+  );
+
+  assert.throws(
+    () => assertManifestMatchesArchive(manifest, ['./content/blog/post.md'], 'missing.tar.gz'),
+    /归档列表中未找到 manifest\.json/,
+  );
+  assert.throws(
+    () => assertManifestMatchesArchive(manifest, ['./manifest.json', 'manifest.json'], 'dup.tar.gz'),
+    /包含多个 manifest\.json（2 个）/,
+  );
+  assert.throws(() => assertManifestMatchesArchive(manifest, ['./manifest.json/'], 'dir.tar.gz'), /manifest\.json 不能是目录/);
 });
