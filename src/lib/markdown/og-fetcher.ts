@@ -3,7 +3,8 @@
  * Never throws: failures are returned as an `error` field so callers can cache them.
  */
 
-import { LinkpeekError, presets, preview } from 'linkpeek';
+import { LinkpeekError, presets } from 'linkpeek';
+import { preview } from 'linkpeek/node';
 
 export interface OGData {
   originUrl: string;
