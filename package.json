@@ -1,7 +1,7 @@
 {
   "name": "astro-koharu",
   "type": "module",
-  "version": "7.7.6",
+  "version": "7.8.0",
   "packageManager": "pnpm@10.28.2",
   "engines": {
     "node": ">=22.20.0"
@@ -119,6 +119,7 @@
     "foxact": "^0.2.49",
     "hast-util-to-html": "^9.0.5",
     "js-yaml": "^4.1.1",
+    "linkpeek": "^3.4.1",
     "marked": "^17.0.1",
     "mermaid": "^11.12.2",
     "metascraper": "^5.49.7",
@@ -154,7 +155,7 @@
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.182.0",
     "transliteration": "^2.6.1",
-    "twikoo": "^1.6.44",
+    "twikoo": "^2.0.17",
     "undici": "^7.30.0",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.0.0",

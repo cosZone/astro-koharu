@@ -3024,8 +3024,11 @@ comment:
 
 **前置要求：**
 
-1. 部署 Twikoo 服务端（腾讯云开发 / 自托管，部署指南）
+1. 部署 **Twikoo 2.x** 服务端（腾讯云开发 / Vercel / Cloudflare Workers / 自托管，运行时需 Node.js 20+）
 2. 配置云开发环境 ID 或 自托管服务地址
+
+> [!IMPORTANT]
+> 本主题内置 `twikoo@2.x` 客户端。Twikoo 2.0 要求**前后端大版本保持一致**，若你此前部署的是 Twikoo 1.x 服务端，请先同步升级服务端至 2.x（Vercel 部署重新构建时需取消勾选 Use existing Build Cache）。
 
 **配置示例：**
 
