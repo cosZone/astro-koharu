@@ -20,7 +20,7 @@ https://<preview>.vercel.app/api/editor/og?url=https%3A%2F%2Fexample.com
 
 成功响应应含 `title`、`description` 和 `html`；返回包含 `error` 的链接卡片表示接口已接入但目标网站抓取失败。缺少 `url` 时应返回 HTTP 400 JSON，这也能区分函数路由与静态 404。同源请求保留托管平台的预览登录态；填写其它实例时不发送 Cookie 或认证凭据。Vercel 的预览登录保护同时适用于页面和接口；未登录的命令行请求可能被转到登录页面，不能把它当作接口运行成功。
 
-函数必须使用 Node 运行时，不能换成 Edge，因为 DNS 校验与固定连接需要 Node/undici。缓存、并发和请求预算属于每个函数实例，冷启动清空缓存；扩容后不构成跨实例全局限流，需要更严格的公开流量限制时在 Vercel Firewall 配置。此路由不监听额外端口，也不会公开 CMS 文件接口。Node 代码不记录查询网址；平台自带的访问日志与保留策略由托管平台管理。
+函数必须使用 Node 运行时，不能换成 Edge，因为 DNS 校验与固定连接需要 Node 的 `node:http`/`node:https`（由 `linkpeek/node` 建立固定连接）。缓存、并发和请求预算属于每个函数实例，冷启动清空缓存；扩容后不构成跨实例全局限流，需要更严格的公开流量限制时在 Vercel Firewall 配置。此路由不监听额外端口，也不会公开 CMS 文件接口。Node 代码不记录查询网址；平台自带的访问日志与保留策略由托管平台管理。
 
 参考：[Vercel Node 函数](https://vercel.com/docs/functions/runtimes/node-js)、[函数时长配置](https://vercel.com/docs/functions/configuring-functions/duration)。
 
@@ -39,7 +39,7 @@ docker compose -f deploy/editor/compose.yaml up -d --build
 
 `deploy/editor/nginx.conf` 保留原静态路由和缓存设置，只把 `/api/editor/og` 代理到容器内的 `editor-og:4323`。OG 端口不发布到宿主机，健康检查只请求本地参数校验，不访问外网。Node 以非 root 用户运行、文件系统只读、退出宽限十二秒；内存上限 256 MiB。
 
-OG 镜像使用独立的 `deploy/editor/package.json` 与冻结锁文件，仅安装现有 metascraper 插件、sanitize-html、undici、tsx 及其传递依赖。只复制三个服务模块、CLI 和博客 HTML 卡片模板；Dockerfile 专用忽略文件限制构建上下文，不带博客文章、CMS、BlockNote、机器学习依赖或 `.env`。因此根项目新增依赖不会自动进入 OG 镜像。升级这些运行依赖时，应同步更新独立锁文件并重新验证最小运行环境。
+OG 镜像使用独立的 `deploy/editor/package.json` 与冻结锁文件，仅安装 linkpeek、sanitize-html、tsx 及其传递依赖。只复制三个服务模块、CLI 和博客 HTML 卡片模板；Dockerfile 专用忽略文件限制构建上下文，不带博客文章、CMS、BlockNote、机器学习依赖或 `.env`。因此根项目新增依赖不会自动进入 OG 镜像。升级这些运行依赖时，应同步更新独立锁文件并重新验证最小运行环境。
 
 ### 接入现有静态托管
 
@@ -150,7 +150,7 @@ if (!handled) next();
 - 仅接受 HTTP(S) 的 80/443 端口，不接受 URL 登录凭据、额外参数或请求正文；URL 最长 4096 字符。
 - 每次跳转都校验所有 DNS 结果为公网地址，并将已验证的地址固定到实际连接；最多五次跳转。私网、回环、链路本地和保留地址被拒绝。规则取自已有 CMS 安全抓取实现。
 - 请求预算八秒，异步 DNS、响应正文、元数据提取等待共用 deadline。DNS 底层系统查询不能被 Node `lookup` 主动取消，但调用方等待会及时结束。解析器的同步执行由一 MiB HTML 输入上限约束，不是可抢占的 CPU 执行环境。
-- 只读取 HTML/XHTML；流式统计解压后正文，上限一 MiB。返回标题最长 300、摘要最长 1000 字符。图片和 favicon 只返回通过 URL 校验的地址，不替用户下载图片或扫描其他链接。
+- 只读取 HTML/XHTML，由 linkpeek 按响应头或 `<meta charset>` 解码，GBK/GB18030、Shift_JIS 等非 UTF-8 网页不会乱码。流式读取解压后正文，最多一 MiB，超出部分不再读取，用已读取的内容生成预览。返回标题最长 300、摘要最长 1000 字符。图片和 favicon 只返回通过 URL 校验的地址，网页未声明图标时 favicon 为站点的 `/favicon.ico`；不替用户下载图片或扫描其他链接。
 - 同时最多四次不同 URL 的抓取，相同 URL 合并在途请求；超过并发限制及时返回繁忙信息，不维护无限等待队列。
 - 最多缓存 256 条，成功保留一小时、失败保留三十秒；不持久化、重启即清空，不暴露缓存列表。
 - HTTP 层每个直连地址每分钟最多 120 次请求，限流表最多 1024 条；不信任 `X-Forwarded-For`。经过同一个反向代理的访问共享该预算，可在边缘额外按客户端限流。预算及其他默认值可在创建适配器时调整。
@@ -165,7 +165,7 @@ if (!handled) next();
 node --import tsx --test src/features/editor/server/og-service.test.ts
 ```
 
-测试覆盖私网地址、混合 DNS 结果、跳转至内网、跳转上限、正文大小、DNS/正文超时、缓存过期与容量、在途去重、并发限制、元数据解析、HTTP 路由边界及限流、公开/精确来源 CORS、预检与错误响应。实际反代、生产网络与目标网站成功率需要部署环境验证。
+测试覆盖私网地址、混合 DNS 结果、跳转至内网、跳转上限、正文读取上限、GBK 解码、DNS/正文超时、缓存过期与容量、在途去重、并发限制、元数据解析、HTTP 路由边界及限流、公开/精确来源 CORS、预检与错误响应。实际反代、生产网络与目标网站成功率需要部署环境验证。
 
 
 部署文件验证可运行 `docker compose -f deploy/editor/compose.yaml config --quiet`，不需要启动容器。本次还在隔离目录中仅用独立锁文件安装生产依赖，验证了 CLI 导入无启动副作用、真实元数据解析器和共享卡片 HTML；该环境不存在 Astro、BlockNote、Hono 或机器学习包。Docker 守护进程在当前验证环境不可访问，尚未实际构建或运行 Linux 镜像，也未实测容器反代。
