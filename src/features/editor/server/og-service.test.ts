@@ -8,12 +8,9 @@ import { isPublicIpAddress, parsePublicUrl } from './public-url';
 const publicAddresses = [{ address: '93.184.216.34', family: 4 }];
 const resolve: NonNullable<OGServiceOptions['resolve']> = async () => publicAddresses;
 const htmlHeaders = { 'content-type': 'text/html; charset=utf-8' };
-const response = (body = '<title>Example</title>', init: ResponseInit = {}) => ({
-  response: new Response(body, { headers: htmlHeaders, ...init }),
-  async dispose() {},
-});
-const extract: NonNullable<OGServiceOptions['extract']> = async () => ({ title: 'Example' });
-const defaults: OGServiceOptions = { resolve, extract, request: async () => response() };
+const response = (body: BodyInit | null = '<title>Example</title>', init: ResponseInit = {}) =>
+  new Response(body, { headers: htmlHeaders, ...init });
+const defaults: OGServiceOptions = { resolve, request: async () => response() };
 
 test('rejects non-public IPv4, IPv6, mapped IPv4 and alternate literal forms', () => {
   for (const address of [
@@ -72,85 +69,125 @@ test('rejects any mixed private/public DNS answer before sending a request', asy
 });
 
 test('validates every redirect and passes only verified addresses to the transport', async () => {
-  let calls = 0;
-  let disposed = false;
-  const fetchOG = createEditorOGService({
-    ...defaults,
-    request: async (_url, addresses) => {
-      calls += 1;
-      assert.deepEqual(addresses, publicAddresses);
-      return {
-        response: new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' } }),
-        async dispose() {
-          disposed = true;
-        },
-      };
-    },
-  });
-  assert.match((await fetchOG('https://example.com')).error ?? '', /公开网络/);
-  assert.equal(calls, 1);
-  assert.equal(disposed, true);
+  for (const location of [
+    'http://169.254.169.254/latest/meta-data/',
+    'https://internal.example/',
+    'http://example.com:8080/',
+  ]) {
+    let calls = 0;
+    const fetchOG = createEditorOGService({
+      ...defaults,
+      resolve: async (host) => (host === 'internal.example' ? [{ address: '10.0.0.1', family: 4 }] : publicAddresses),
+      request: async (url, addresses) => {
+        calls += 1;
+        assert.equal(url.hostname, 'example.com');
+        assert.deepEqual(addresses, publicAddresses);
+        return response(null, { status: 302, headers: { location } });
+      },
+    });
+    assert.ok((await fetchOG('https://example.com')).error, location);
+    assert.equal(calls, 1, location);
+  }
 });
 
-test('caps redirects and uses the final URL for relative metadata extraction', async () => {
+test('caps redirects and uses the final URL for relative metadata', async () => {
   let calls = 0;
   const endless = createEditorOGService({
     ...defaults,
     request: async () => {
       calls += 1;
-      return response('', { status: 302, headers: { location: '/loop' } });
+      return response(null, { status: 302, headers: { location: '/loop' } });
     },
   });
   assert.match((await endless('https://example.com')).error ?? '', /重定向过多/);
   assert.equal(calls, 6);
-  let finalUrl = '';
+  const missingLocation = createEditorOGService({ ...defaults, request: async () => response(null, { status: 302 }) });
+  assert.match((await missingLocation('https://example.com')).error ?? '', /重定向无效/);
   const redirected = createEditorOGService({
     ...defaults,
     request: async (url) =>
-      url.pathname === '/' ? response('', { status: 301, headers: { location: '/final' } }) : response(),
-    extract: async (_html, url) => {
-      finalUrl = url;
-      return { title: 'Final' };
-    },
+      url.pathname === '/'
+        ? response(null, { status: 301, headers: { location: '/final' } })
+        : response('<title>Final</title><link rel="icon" href="icon.png">'),
   });
   const result = await redirected('https://example.com');
-  assert.equal(finalUrl, 'https://example.com/final');
   assert.equal(result.originUrl, 'https://example.com/');
-  assert.equal(result.url, finalUrl);
+  assert.equal(result.url, 'https://example.com/final');
+  assert.equal(result.title, 'Final');
+  assert.equal(result.logo, 'https://example.com/icon.png');
 });
 
-test('rejects non-HTML and oversized streams even without content-length', async () => {
+test('rejects non-HTML and reports upstream HTTP errors', async () => {
   const notHtml = createEditorOGService({
     ...defaults,
     request: async () => response('binary', { headers: { 'content-type': 'application/octet-stream' } }),
   });
   assert.match((await notHtml('https://example.com')).error ?? '', /未返回网页/);
-  const tooLarge = createEditorOGService({ ...defaults, maxHtmlBytes: 8, request: async () => response('123456789') });
-  assert.match((await tooLarge('https://example.com')).error ?? '', /网页过大/);
+  const notFound = createEditorOGService({
+    ...defaults,
+    request: async () => response('<title>Missing</title>', { status: 404 }),
+  });
+  assert.equal((await notFound('https://example.com')).error, '网站暂时无法访问（404）');
+});
+
+test('reads at most maxHtmlBytes of an endless page and cancels the rest', async () => {
+  const encoder = new TextEncoder();
+  let pulled = 0;
+  let cancelled = false;
+  const fetchOG = createEditorOGService({
+    ...defaults,
+    maxHtmlBytes: 256,
+    request: async () =>
+      response(
+        new ReadableStream<Uint8Array>({
+          pull(controller) {
+            controller.enqueue(encoder.encode(pulled === 0 ? '<html><head><title>Large page</title>' : '<!-- padding -->'));
+            pulled += 1;
+          },
+          cancel() {
+            cancelled = true;
+          },
+        }),
+      ),
+  });
+  const data = await fetchOG('https://example.com');
+  assert.equal(data.error, undefined);
+  assert.equal(data.title, 'Large page');
+  assert.equal(cancelled, true);
+  assert.ok(pulled < 64, `pulled ${pulled} chunks`);
+});
+
+test('decodes GBK pages from the charset header and the meta tag', async () => {
+  // "晋江文学城" in GBK, which GB18030 shares for these characters.
+  const title = [0xbd, 0xfa, 0xbd, 0xad, 0xce, 0xc4, 0xd1, 0xa7, 0xb3, 0xc7];
+  const page = (prefix: string) =>
+    new Uint8Array([...new TextEncoder().encode(`${prefix}<title>`), ...title, ...new TextEncoder().encode('</title>')]);
+  const fromHeader = createEditorOGService({
+    ...defaults,
+    request: async () => response(page(''), { headers: { 'content-type': 'text/html; charset=gbk' } }),
+  });
+  assert.equal((await fromHeader('https://example.com')).title, '晋江文学城');
+  const fromMeta = createEditorOGService({
+    ...defaults,
+    request: async () => response(page('<meta charset="gb18030">'), { headers: { 'content-type': 'text/html' } }),
+  });
+  assert.equal((await fromMeta('https://example.com')).title, '晋江文学城');
 });
 
 test('deadline includes unresolved DNS and a stalled body stream', async () => {
   const dns = createEditorOGService({ ...defaults, timeoutMs: 15, resolve: () => new Promise(() => {}) });
   assert.match((await dns('https://example.com')).error ?? '', /超时/);
-  let cancelled = false;
+  let transportSignal: AbortSignal | undefined;
   const body = createEditorOGService({
     ...defaults,
     timeoutMs: 15,
-    request: async () => ({
-      response: new Response(
-        new ReadableStream({
-          cancel() {
-            cancelled = true;
-          },
-        }),
-        { headers: htmlHeaders },
-      ),
-      async dispose() {},
-    }),
+    request: async (_url, _addresses, init) => {
+      transportSignal = init?.signal ?? undefined;
+      return response(new ReadableStream());
+    },
   });
   assert.match((await body('https://example.com')).error ?? '', /超时/);
-  await new Promise((resolve) => setImmediate(resolve));
-  assert.equal(cancelled, true);
+  assert.equal(transportSignal?.aborted, true);
 });
 
 test('same URL is deduplicated in flight; new requests over concurrency limit fail promptly', async () => {
@@ -223,13 +260,13 @@ test('failures have a short cache lifetime and never expose upstream details', a
   assert.equal(calls, 2);
 });
 
-test('real metadata parser extracts bounded fields without fetching icons', async () => {
+test('metadata parser extracts bounded fields and drops non-public image and icon URLs without fetching them', async () => {
   let calls = 0;
   const fetchOG = createEditorOGService({
     request: async () => {
       calls += 1;
       return response(
-        '<html><head><title>Sample article</title><meta name="description" content="A description"><meta property="og:image" content="http://127.0.0.1/private"><link rel="icon" href="http://localhost/icon"></head></html>',
+        `<html><head><title>Sample article</title><meta name="description" content="${'d'.repeat(1200)}"><meta property="og:image" content="http://127.0.0.1/private"><link rel="icon" href="http://localhost/icon"></head></html>`,
       );
     },
     resolve: async (host) => (host === 'localhost' ? [{ address: '127.0.0.1', family: 4 }] : publicAddresses),
@@ -237,7 +274,7 @@ test('real metadata parser extracts bounded fields without fetching icons', asyn
   const data = await fetchOG('https://example.com');
   assert.equal(data.error, undefined);
   assert.equal(data.title, 'Sample article');
-  assert.equal(data.description, 'A description');
+  assert.equal(data.description, 'd'.repeat(1000));
   assert.equal(data.image, undefined);
   assert.equal(data.logo, undefined);
   assert.equal(calls, 1);
