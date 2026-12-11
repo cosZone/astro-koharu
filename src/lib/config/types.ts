@@ -705,6 +705,7 @@ export interface SiteYamlConfig {
   colophon?: unknown;
   /** Markdown copy / download / open-in-writing-room actions on post pages. */
   postActions?: unknown;
+  articleLicense?: unknown;
   navigation?: RouterItem[];
   comment?: CommentConfig;
   analytics?: AnalyticsConfig;

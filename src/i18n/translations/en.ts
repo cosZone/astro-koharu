@@ -218,6 +218,7 @@ export const uiStrings: UIStrings = {
   'media.playModeLoop': 'Repeat one',
 
   // ── Footer ──────────────────────────────────────────────────
+  'footer.licenseScope': 'Original blog text is licensed under the following terms unless otherwise noted:',
   'footer.poweredBy': 'Powered by {name}',
   'footer.totalPosts': '{count} posts',
   'footer.totalWords': '{count} words',

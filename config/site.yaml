@@ -37,6 +37,12 @@ site:
   # Note: enabling this will break existing CJK URLs. Run `pnpm save-slugs` first to save old slugs into frontmatter.link
   # enableSlugTransliteration: true
 
+# 可选：在全站页脚声明原创博文正文的默认许可。
+# articleLicense:
+#   enabled: true
+#   name: CC BY-NC-ND 4.0
+#   url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
 # =============================================================================
 # Internationalization (i18n)
 # 国际化配置 - 控制多语言支持

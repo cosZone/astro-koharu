@@ -9,6 +9,7 @@
 
 import yamlConfig from '../../../config/site.yaml';
 import { DEFAULT_TIMEZONE, isValidTimezone } from '../timezone';
+import { normalizeArticleLicenseConfig } from './article-license';
 import { normalizeColophonConfig } from './colophon';
 import { normalizeContentConfig } from './content';
 import { normalizeEditorConfig } from './editor';
@@ -54,6 +55,8 @@ export const editorConfig = normalizeEditorConfig(yamlConfig.editor);
 export const colophonConfig = normalizeColophonConfig(yamlConfig.colophon);
 
 export const postActionsConfig = normalizePostActionsConfig(yamlConfig.postActions);
+
+export const articleLicenseConfig = normalizeArticleLicenseConfig(yamlConfig.articleLicense);
 
 /**
  * Site timezone in IANA format.
