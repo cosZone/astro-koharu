@@ -98,6 +98,8 @@ export interface SocialPlatform {
   url: string;
   icon: string;
   color: string;
+  /** Preview the image at url on hover or keyboard focus. */
+  qrPreview?: boolean;
 }
 
 export type SocialConfig = Record<string, SocialPlatform>;
