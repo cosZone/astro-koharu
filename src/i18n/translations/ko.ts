@@ -217,6 +217,7 @@ export const uiStrings = {
   'media.playModeLoop': '한 곡 반복',
 
   // ── Footer ──────────────────────────────────────────────────
+  'footer.licenseScope': '별도 표기가 없는 한 직접 작성한 블로그 글 본문에 적용되는 라이선스:',
   'footer.poweredBy': '{name} 기반',
   'footer.totalPosts': '{count}개의 게시물',
   'footer.totalWords': '{count}자',

@@ -98,6 +98,8 @@ export interface SocialPlatform {
   url: string;
   icon: string;
   color: string;
+  /** Preview the image at url on hover or keyboard focus. */
+  qrPreview?: boolean;
 }
 
 export type SocialConfig = Record<string, SocialPlatform>;
@@ -705,6 +707,7 @@ export interface SiteYamlConfig {
   colophon?: unknown;
   /** Markdown copy / download / open-in-writing-room actions on post pages. */
   postActions?: unknown;
+  articleLicense?: unknown;
   navigation?: RouterItem[];
   comment?: CommentConfig;
   analytics?: AnalyticsConfig;
