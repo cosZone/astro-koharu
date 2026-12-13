@@ -218,6 +218,7 @@ export const uiStrings: UIStrings = {
   'media.playModeLoop': 'Repeat one',
 
   // ── Footer ──────────────────────────────────────────────────
+  'footer.licenseScope': 'Original blog text is licensed under the following terms unless otherwise noted:',
   'footer.poweredBy': 'Powered by {name}',
   'footer.totalPosts': '{count} posts',
   'footer.totalWords': '{count} words',
@@ -227,6 +228,11 @@ export const uiStrings: UIStrings = {
   'footer.runningDays': 'Running for {days} days',
   'footer.wordUnit': 'words',
   'footer.postUnit': 'posts',
+
+  // ── Social ──────────────────────────────────────────────────
+  'social.platform.wechat': 'WeChat',
+  'social.viewQrCode': 'View {name} QR code',
+  'social.qrCodeAlt': '{name} QR code',
 
   // ── Analytics Stats ─────────────────────────────────────────
   'stats.pageviews': 'Page views',

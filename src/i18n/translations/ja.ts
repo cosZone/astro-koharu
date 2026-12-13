@@ -219,6 +219,7 @@ export const uiStrings: UIStrings = {
   'media.playModeLoop': '1回のみリピート',
 
   // ── フッター ──────────────────────────────────────────────────
+  'footer.licenseScope': '特に記載のない限り、オリジナル記事の本文に適用されるライセンス：',
   'footer.poweredBy': 'Powered by {name}',
   'footer.totalPosts': '{count}件の投稿',
   'footer.totalWords': '{count}文字',
@@ -228,6 +229,11 @@ export const uiStrings: UIStrings = {
   'footer.runningDays': '稼働して{days}日が経過',
   'footer.wordUnit': '文字',
   'footer.postUnit': '投稿',
+
+  // ── ソーシャル ────────────────────────────────────────────────
+  'social.platform.wechat': 'WeChat',
+  'social.viewQrCode': '{name}のQRコードを表示',
+  'social.qrCodeAlt': '{name}のQRコード',
 
   // ── 解析の統計 ─────────────────────────────────────────
   'stats.pageviews': 'ページビュー',
