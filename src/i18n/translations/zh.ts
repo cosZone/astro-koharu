@@ -217,6 +217,7 @@ export const uiStrings = {
   'media.playModeLoop': '单曲循环',
 
   // ── Footer ──────────────────────────────────────────────────
+  'footer.licenseScope': '原创博文正文除另有说明外，均采用',
   'footer.poweredBy': '由 {name} 驱动',
   'footer.totalPosts': '{count} 篇文章',
   'footer.totalWords': '{count} 字',
@@ -226,6 +227,11 @@ export const uiStrings = {
   'footer.runningDays': '已运行 {days} 天',
   'footer.wordUnit': '字',
   'footer.postUnit': '篇',
+
+  // ── Social ──────────────────────────────────────────────────
+  'social.platform.wechat': '微信',
+  'social.viewQrCode': '查看{name}二维码',
+  'social.qrCodeAlt': '{name}二维码',
 
   // ── Analytics Stats ─────────────────────────────────────────
   'stats.pageviews': '访问量',
