@@ -228,6 +228,11 @@ export const uiStrings = {
   'footer.wordUnit': '자',
   'footer.postUnit': '개',
 
+  // ── Social ──────────────────────────────────────────────────
+  'social.platform.wechat': 'WeChat',
+  'social.viewQrCode': '{name} QR 코드 보기',
+  'social.qrCodeAlt': '{name} QR 코드',
+
   // ── Analytics Stats ─────────────────────────────────────────
   'stats.pageviews': '조회수',
 

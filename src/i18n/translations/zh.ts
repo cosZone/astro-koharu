@@ -228,6 +228,11 @@ export const uiStrings = {
   'footer.wordUnit': '字',
   'footer.postUnit': '篇',
 
+  // ── Social ──────────────────────────────────────────────────
+  'social.platform.wechat': '微信',
+  'social.viewQrCode': '查看{name}二维码',
+  'social.qrCodeAlt': '{name}二维码',
+
   // ── Analytics Stats ─────────────────────────────────────────
   'stats.pageviews': '访问量',
 

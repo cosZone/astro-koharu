@@ -1,8 +1,7 @@
 ---
 import FooterAnnouncementEntry from '@components/announcement/FooterAnnouncementEntry';
 import { MAX_WIDTH } from '@constants/layout';
-import { icpConfig, siteConfig, umamiSiteStatsConfig } from '@constants/site-config';
-import { articleLicenseConfig } from '@lib/config/site';
+import { articleLicenseConfig, icpConfig, siteConfig, umamiSiteStatsConfig } from '@constants/site-config';
 import { getSiteStats } from '@lib/stats';
 import { cn } from '@lib/utils';
 import { Icon } from 'astro-icon/components';
@@ -87,7 +86,12 @@ const startYear = siteConfig?.startYear ?? currentYear;
     {articleLicenseConfig && (
       <p class="text-muted-foreground text-center text-xs leading-relaxed">
         {t(locale, 'footer.licenseScope')}{' '}
-        <a href={articleLicenseConfig.url} rel="license" class="font-medium underline underline-offset-2 hover:text-foreground">
+        <a
+          href={articleLicenseConfig.url}
+          target="_blank"
+          rel="license noopener noreferrer"
+          class="font-medium underline underline-offset-2 hover:text-foreground"
+        >
           {articleLicenseConfig.name}
         </a>
       </p>

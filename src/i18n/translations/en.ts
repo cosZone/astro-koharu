@@ -229,6 +229,11 @@ export const uiStrings: UIStrings = {
   'footer.wordUnit': 'words',
   'footer.postUnit': 'posts',
 
+  // ── Social ──────────────────────────────────────────────────
+  'social.platform.wechat': 'WeChat',
+  'social.viewQrCode': 'View {name} QR code',
+  'social.qrCodeAlt': '{name} QR code',
+
   // ── Analytics Stats ─────────────────────────────────────────
   'stats.pageviews': 'Page views',
 

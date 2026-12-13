@@ -2,7 +2,9 @@
 import { socialConfig } from '@constants/site-config';
 import { Icon } from 'astro-icon/components';
 import { capitalize } from 'es-toolkit';
+import { getLocaleFromUrl, t } from '@/i18n';
 
+const locale = getLocaleFromUrl(Astro.url.pathname);
 const links = Object.entries(socialConfig);
 // The stacked sider fits six tiles a row; past that, split into even rows instead of leaving a lone straggler.
 const rows = Math.max(1, Math.ceil(links.length / 6));
@@ -14,7 +16,7 @@ const columns = Math.ceil(links.length / rows);
   {
     links.map(([key, config]) => {
       const { url, icon, color, qrPreview } = config;
-      const label = key === 'wechat' ? '微信' : capitalize(key);
+      const label = key === 'wechat' ? t(locale, 'social.platform.wechat') : capitalize(key);
       return (
         <div class:list={[qrPreview && 'relative']}>
           <a
@@ -22,10 +24,10 @@ const columns = Math.ceil(links.length / rows);
             style={color ? `--link-color: ${color}` : ''}
             data-platform={key}
             href={url}
-            title={qrPreview ? undefined : capitalize(key)}
+            title={qrPreview ? undefined : label}
             data-tooltip-interactive="false"
             data-tooltip-placement="top"
-            aria-label={qrPreview ? `查看${label}二维码` : capitalize(key)}
+            aria-label={qrPreview ? t(locale, 'social.viewQrCode', { name: label }) : label}
             target="_blank"
            >
             <Icon name={icon} class="inline-block size-5" />
@@ -35,7 +37,7 @@ const columns = Math.ceil(links.length / rows);
             <div class="social-qr-preview absolute top-full left-1/2 z-50 w-44 -translate-x-1/2 pt-2">
               <img
                 src={url}
-                alt={`${label}二维码`}
+                alt={t(locale, 'social.qrCodeAlt', { name: label })}
                 class="block h-auto w-full rounded-xl bg-white p-2 shadow-lg"
                 decoding="async"
                 loading="lazy"

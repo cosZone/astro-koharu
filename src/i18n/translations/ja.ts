@@ -230,6 +230,11 @@ export const uiStrings: UIStrings = {
   'footer.wordUnit': '文字',
   'footer.postUnit': '投稿',
 
+  // ── ソーシャル ────────────────────────────────────────────────
+  'social.platform.wechat': 'WeChat',
+  'social.viewQrCode': '{name}のQRコードを表示',
+  'social.qrCodeAlt': '{name}のQRコード',
+
   // ── 解析の統計 ─────────────────────────────────────────
   'stats.pageviews': 'ページビュー',
 
