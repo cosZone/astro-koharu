@@ -13,23 +13,35 @@ const columns = Math.ceil(links.length / rows);
 <div class="home-social flex flex-wrap gap-1" style={`--social-columns: ${columns}`}>
   {
     links.map(([key, config]) => {
-      const { url, icon, color } = config;
+      const { url, icon, color, qrPreview } = config;
+      const label = key === 'wechat' ? '微信' : capitalize(key);
       return (
-        <div>
+        <div class:list={[qrPreview && 'relative']}>
           <a
             class="social-link flex-center group relative isolate size-9 overflow-hidden rounded-xl transition-colors duration-300"
             style={color ? `--link-color: ${color}` : ''}
             data-platform={key}
             href={url}
-            title={capitalize(key)}
+            title={qrPreview ? undefined : capitalize(key)}
             data-tooltip-interactive="false"
             data-tooltip-placement="top"
-            aria-label={capitalize(key)}
+            aria-label={qrPreview ? `查看${label}二维码` : capitalize(key)}
             target="_blank"
            >
             <Icon name={icon} class="inline-block size-5" />
             <span class="absolute inset-0 -z-10 -translate-x-full translate-y-full rounded-xl transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
           </a>
+          {qrPreview && (
+            <div class="social-qr-preview absolute top-full left-1/2 z-50 w-44 -translate-x-1/2 pt-2">
+              <img
+                src={url}
+                alt={`${label}二维码`}
+                class="block h-auto w-full rounded-xl bg-white p-2 shadow-lg"
+                decoding="async"
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
       );
     })
@@ -46,6 +58,41 @@ const columns = Math.ceil(links.length / rows);
   }
   .social-link:hover {
     color: hsl(var(--background));
+  }
+
+  .social-qr-preview {
+    --qr-offset: calc(-6px * var(--motion-travel, 1));
+    --qr-hide-delay: 160ms;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .social-link:focus-visible + .social-qr-preview {
+    --qr-offset: 0px;
+    --qr-hide-delay: 0s;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .social-link:hover + .social-qr-preview {
+      --qr-offset: 0px;
+      --qr-hide-delay: 0s;
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-motion='reduced'])) .social-qr-preview {
+      transition: opacity 160ms ease-out, visibility 0s var(--qr-hide-delay);
+    }
+
+    :global(html:not([data-motion='reduced'])) .social-qr-preview img {
+      translate: 0 var(--qr-offset);
+      transition: translate 240ms var(--ease-out-quart);
+    }
   }
 
   /* 暗色模式下的特殊处理 */

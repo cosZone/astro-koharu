@@ -219,6 +219,7 @@ export const uiStrings: UIStrings = {
   'media.playModeLoop': '1回のみリピート',
 
   // ── フッター ──────────────────────────────────────────────────
+  'footer.licenseScope': '特に記載のない限り、オリジナル記事の本文に適用されるライセンス：',
   'footer.poweredBy': 'Powered by {name}',
   'footer.totalPosts': '{count}件の投稿',
   'footer.totalWords': '{count}文字',
