@@ -12,13 +12,13 @@ const columns = Math.ceil(links.length / rows);
 ---
 
 <!-- TODO: use CSS squircle corner-shape replace the rounded-xl border-radius with a squircle corner-shape (https://www.squircle.style/) -->
-<div class="home-social flex flex-wrap gap-1" style={`--social-columns: ${columns}`}>
+<div class="home-social relative flex flex-wrap gap-1" style={`--social-columns: ${columns}`}>
   {
     links.map(([key, config]) => {
       const { url, icon, color, qrPreview } = config;
       const label = key === 'wechat' ? t(locale, 'social.platform.wechat') : capitalize(key);
       return (
-        <div class:list={[qrPreview && 'relative']}>
+        <div>
           <a
             class="social-link flex-center group relative isolate size-9 overflow-hidden rounded-xl transition-colors duration-300"
             style={color ? `--link-color: ${color}` : ''}
