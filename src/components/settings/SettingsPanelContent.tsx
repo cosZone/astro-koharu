@@ -317,16 +317,16 @@ export default function SettingsPanelContent() {
                       exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
                       transition={{ duration: 0.15, ease: 'easeOut' }}
                     >
-                      <div className="flex flex-col divide-y divide-border">
+                      <div className="flex flex-col gap-4 py-1">
                         {items.map((item) => {
                           const disabled = Boolean(item.disabledByReducedMotion && shouldReduceMotion);
                           return (
-                            <div key={item.key} className="py-2.5 first:pt-1 last:pb-1">
+                            <div key={item.key}>
                               <div className="flex items-center justify-between gap-3">
                                 <span className={cn('text-sm', disabled && 'opacity-50')}>{t(item.i18nKey)}</span>
                                 {item.type !== 'segmented' && renderControl(item)}
                               </div>
-                              {item.type === 'segmented' && <div className="mt-2">{renderControl(item)}</div>}
+                              {item.type === 'segmented' && <div className="mt-1.5">{renderControl(item)}</div>}
                               {item.key === 'fontPreset' && fontFamily && (
                                 <button
                                   type="button"
@@ -334,7 +334,7 @@ export default function SettingsPanelContent() {
                                   onPointerEnter={preloadLocalFontPicker}
                                   onPointerDown={preloadLocalFontPicker}
                                   onFocus={preloadLocalFontPicker}
-                                  className="mt-2 flex w-full items-center gap-2 rounded-md border border-input px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-accent"
+                                  className="mt-1.5 flex w-full items-center gap-2 rounded-md border border-input px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-accent"
                                   aria-label={t('settings.localFont.change')}
                                 >
                                   <Icon icon="ri:font-family" className="size-4 shrink-0 text-primary" />
@@ -343,12 +343,12 @@ export default function SettingsPanelContent() {
                                 </button>
                               )}
                               {item.key === 'motionLevel' && (
-                                <p className="mt-1.5 text-muted-foreground text-xs">
+                                <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
                                   {t(systemReducedMotion ? 'settings.motionLevel.systemReduced' : MOTION_HINT_KEYS[level])}
                                 </p>
                               )}
                               {disabled && (
-                                <p className="mt-1 text-muted-foreground text-xs">
+                                <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
                                   {t('settings.waveDisabledByReducedMotion')}
                                 </p>
                               )}
@@ -362,7 +362,7 @@ export default function SettingsPanelContent() {
                         <button
                           type="button"
                           onClick={resetReaderPreferences}
-                          className="mt-3 w-full rounded-md border border-input py-1.5 text-muted-foreground text-xs transition-[background-color,color,transform] hover:bg-accent hover:text-foreground active:scale-[0.96]"
+                          className="mt-4 w-full rounded-md border border-input py-1.5 text-muted-foreground text-xs transition-[background-color,color,transform] hover:bg-accent hover:text-foreground active:scale-[0.96]"
                         >
                           {t('settings.reset')}
                         </button>

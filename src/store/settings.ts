@@ -66,8 +66,7 @@ function applyReaderPreferences(): void {
   if (measure === null) {
     root.style.removeProperty('--reader-measure');
   } else {
-    // Convert ch to px so headings and body text share one absolute content width.
-    root.style.setProperty('--reader-measure', `${measure * 0.5 * fontSize}px`);
+    root.style.setProperty('--reader-measure', `${measure}ch`);
   }
   root.dataset.fontPreset = readerFontPreset.get();
   const fontFamily = readerFontFamily.get();
