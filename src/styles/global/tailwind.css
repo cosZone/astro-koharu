@@ -10,6 +10,85 @@
   font-display: swap;
 }
 
+/* Metric-matched fallbacks keep first paint close to ChillRoundF / Gen Jyuu Gothic P to reduce FOUT shift. */
+@font-face {
+  font-family: "ChillRoundF Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 106.57%;
+  ascent-override: 79.76%;
+  descent-override: 14.08%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "ChillRoundF Fallback";
+  src: local("Arial Bold"), local("Arial");
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 106.57%;
+  ascent-override: 79.76%;
+  descent-override: 14.08%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "ChillRoundF CJK Fallback";
+  src: local("PingFang SC"), local("Hiragino Sans GB"), local("Microsoft YaHei"), local("Noto Sans CJK SC");
+  font-weight: 400 700;
+  font-style: normal;
+  size-adjust: 100%;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Gen Jyuu Gothic P Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 105.4%;
+  ascent-override: 81.63%;
+  descent-override: 13.24%;
+  line-gap-override: 8.52%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Gen Jyuu Gothic P Fallback";
+  src: local("Arial Bold"), local("Arial");
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 105.4%;
+  ascent-override: 81.63%;
+  descent-override: 13.24%;
+  line-gap-override: 8.52%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Gen Jyuu Gothic P CJK Fallback";
+  src: local("Hiragino Sans"), local("Hiragino Kaku Gothic ProN"), local("Yu Gothic"), local("Meiryo");
+  font-weight: 400 700;
+  font-style: normal;
+  size-adjust: 100%;
+  ascent-override: 86.04%;
+  descent-override: 13.96%;
+  line-gap-override: 8.98%;
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -19,6 +98,10 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  :root {
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
   * {
     @apply border-border;
   }
@@ -35,14 +118,29 @@
     color: hsl(var(--foreground));
   }
 
+  html:lang(en) body {
+    letter-spacing: 0;
+  }
+
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    font-family: "寒蝉全圆体", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    letter-spacing: 0.02em;
+    font-family:
+      "寒蝉全圆体", "ChillRoundF Fallback", "ChillRoundF CJK Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.01em;
+  }
+
+  html:lang(en) :is(h1, h2, h3, h4) {
+    letter-spacing: -0.02em;
   }
 
   ::selection {
@@ -51,11 +149,15 @@
 
   /* Japanese pages: use Gen Jyuu Gothic P for correct JIS glyphs (fix #113) */
   :lang(ja) {
-    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+      "Gen Jyuu Gothic P", "Gen Jyuu Gothic P Fallback", "Gen Jyuu Gothic P CJK Fallback", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   :lang(ja) :is(h1, h2, h3, h4, h5, h6) {
-    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+      "Gen Jyuu Gothic P", "Gen Jyuu Gothic P Fallback", "Gen Jyuu Gothic P CJK Fallback", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   html {

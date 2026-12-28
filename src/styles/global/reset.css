@@ -80,7 +80,8 @@
   code,
   kbd,
   samp {
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace);
+    letter-spacing: 0;
   }
 
   svg {

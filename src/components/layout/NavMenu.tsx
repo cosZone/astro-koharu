@@ -16,15 +16,23 @@ export interface NavMenuItem {
   label: string;
   icon?: string;
   current?: boolean;
+  /** BCP 47 language code for localized labels (e.g. language switcher items). */
+  lang?: string;
 }
 
 interface NavMenuProps {
   items: NavMenuItem[];
   /** Runs when an item is picked, before the page swap */
   onSelect: () => void;
+  /** Render item labels with system UI fonts so non-page scripts do not pull CJK webfont chunks. */
+  useSystemFont?: boolean;
 }
 
-export function NavMenu({ items, onSelect }: NavMenuProps) {
+const SYSTEM_UI_FONT_STYLE = {
+  fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+} as const;
+
+export function NavMenu({ items, onSelect, useSystemFont = false }: NavMenuProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const [intent, setIntent] = useState<string | null>(null);
@@ -38,6 +46,8 @@ export function NavMenu({ items, onSelect }: NavMenuProps) {
         <a
           key={item.key}
           href={item.href}
+          lang={item.lang}
+          style={useSystemFont ? SYSTEM_UI_FONT_STYLE : undefined}
           onClick={onSelect}
           onPointerEnter={() => setIntent(item.key)}
           onFocus={() => setIntent(item.key)}
