@@ -20,6 +20,7 @@
   font-size: var(--reader-font-size, 1rem);
   line-height: var(--reader-line-height, 1.8);
 
+  /* Preserve the original full-width layout until the reader chooses a custom measure in Settings. */
   width: 100%;
   min-width: 0;
   max-width: var(--reader-measure, none);
@@ -562,55 +563,6 @@
     -webkit-overflow-scrolling: touch;
     font-variant-numeric: tabular-nums;
   }
-}
-
-/* ========== Article reading measure & symmetrical wide media breakout ========== */
-
-.post-article-body {
-  container-type: inline-size;
-}
-
-.post-reading-measure,
-.prose-article {
-  --prose-default-measure: 44rem;
-  font-size: var(--reader-font-size, 1rem);
-  width: 100%;
-  min-width: 0;
-  max-width: var(--reader-measure, var(--prose-default-measure));
-  margin-inline: auto;
-}
-
-@supports (width: 1ic) {
-  .post-reading-measure,
-  .prose-article {
-    --prose-default-measure: 44ic;
-  }
-}
-
-html:lang(en) :is(.post-reading-measure, .prose-article) {
-  --prose-default-measure: 68ch;
-}
-
-/* Let wide blocks (code, diagrams, tables, landscape images, link embeds) breathe across the full card column. */
-.prose-article > .custom-content
-  > :is(
-    pre,
-    .code-block-wrapper,
-    .mermaid-wrapper,
-    .infographic-wrapper,
-    table,
-    .markdown-image-wrapper:not(.portrait),
-    .markdown-image-row,
-    .link-preview-block
-  ),
-.prose-article > .custom-content > p:has(> .markdown-image-wrapper:not(.portrait):only-child) {
-  width: 100cqi;
-  max-width: 100cqi;
-  margin-inline: calc((100% - 100cqi) / 2);
-}
-
-.prose-article > .custom-content > :is(figure, .markdown-image-wrapper.portrait) {
-  max-width: 100cqi;
 }
 
 /* ========== Code/Mermaid/Infographic wrapper layout ========== */

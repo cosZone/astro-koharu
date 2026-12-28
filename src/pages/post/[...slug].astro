@@ -200,67 +200,63 @@ if (post.data.description) {
     <div
       class={`shadow-box bg-gradient-start flex min-w-0 w-full max-w-full flex-col gap-2 overflow-x-clip ${CONTENT_PADDING.standard}`}
     >
-      <div class="post-article-body flex min-w-0 w-full flex-col gap-2">
-        <div class="post-reading-measure flex flex-col gap-2">
-          <!-- Breadcrumb Navigation -->
-          <nav class="text-muted-foreground flex items-center justify-between gap-2 text-sm">
-            <div class="flex items-center gap-2">
-              <div class="flex items-center gap-1">
-                <!-- Home Icon and Link -->
-                <Icon name="fa6-solid:house-chimney" class="h-4 w-4" />
-                <a href={localizedPath('/', locale)} aria-label={homeName}>
-                  <span class="hover:text-blue transition-colors duration-300">{homeName}</span>
-                </a>
-              </div>
-              <!-- Category Breadcrumbs -->
-              {
-                breadcrumbCategories.map((category, index) => (
-                  <>
-                    <Icon name="ri:arrow-right-s-line" class="text-muted-foreground/60 h-4 w-4" />
-                    <a
-                      href={category.link}
-                      class={`hover:text-blue transition-colors duration-300 ${index === breadcrumbCategories.length - 1 ? 'text-primary bg-primary/10 hover:text-primary hover:bg-primary/20 rounded-full px-2.5 py-1' : ''}`}
-                      aria-label={t(locale, 'breadcrumb.goToCategory', { name: category.name })}
-                    >
-                      {category.name}
-                    </a>
-                  </>
-                ))
-              }
-            </div>
-            {
-              isPostSourcePublic(post.data, post.body, import.meta.env.PROD) && (
-                <PostMarkdownActions
-                  client:idle
-                  locale={locale}
-                  sourcePath={postSourcePath}
-                  filename={getPostSourceFilename(postSlug)}
-                  copy={postActionsConfig.copyMarkdown}
-                  download={postActionsConfig.downloadMarkdown}
-                  editorHref={postEditorHref}
-                  localEditors={localEditors}
-                />
-              )
-            }
-          </nav>
-          {isFallback && (
-            <div class="flex items-center gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">
-              <Icon name="ri:translate-2" class="h-4 w-4 shrink-0" />
-              <span>{t(locale, 'post.fallbackNotice', { lang: getLocaleLabel(locale) })}</span>
-            </div>
-          )}
-          {bannerMarks.length > 0 && <ColophonBanner items={bannerMarks} />}
+      <!-- Breadcrumb Navigation -->
+      <nav class="text-muted-foreground flex items-center justify-between gap-2 text-sm">
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1">
+            <!-- Home Icon and Link -->
+            <Icon name="fa6-solid:house-chimney" class="h-4 w-4" />
+            <a href={localizedPath('/', locale)} aria-label={homeName}>
+              <span class="hover:text-blue transition-colors duration-300">{homeName}</span>
+            </a>
+          </div>
+          <!-- Category Breadcrumbs -->
           {
-            !post.data.password && summaryText && summarySource && (
-              <SummaryPanel client:visible summary={summaryText} source={summarySource} className="mt-2" locale={locale} />
-            )
+            breadcrumbCategories.map((category, index) => (
+              <>
+                <Icon name="ri:arrow-right-s-line" class="text-muted-foreground/60 h-4 w-4" />
+                <a
+                  href={category.link}
+                  class={`hover:text-blue transition-colors duration-300 ${index === breadcrumbCategories.length - 1 ? 'text-primary bg-primary/10 hover:text-primary hover:bg-primary/20 rounded-full px-2.5 py-1' : ''}`}
+                  aria-label={t(locale, 'breadcrumb.goToCategory', { name: category.name })}
+                >
+                  {category.name}
+                </a>
+              </>
+            ))
           }
         </div>
-        <article class="prose prose-article dark:prose-invert" data-pagefind-body>
-          <CustomContent Content={Content} />
-        </article>
-        {sealMarks.length > 0 && <ColophonSeal items={sealMarks} date={post.data.date} locale={locale} />}
-      </div>
+        {
+          isPostSourcePublic(post.data, post.body, import.meta.env.PROD) && (
+            <PostMarkdownActions
+              client:idle
+              locale={locale}
+              sourcePath={postSourcePath}
+              filename={getPostSourceFilename(postSlug)}
+              copy={postActionsConfig.copyMarkdown}
+              download={postActionsConfig.downloadMarkdown}
+              editorHref={postEditorHref}
+              localEditors={localEditors}
+            />
+          )
+        }
+      </nav>
+      {isFallback && (
+        <div class="flex items-center gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">
+          <Icon name="ri:translate-2" class="h-4 w-4 shrink-0" />
+          <span>{t(locale, 'post.fallbackNotice', { lang: getLocaleLabel(locale) })}</span>
+        </div>
+      )}
+      {bannerMarks.length > 0 && <ColophonBanner items={bannerMarks} />}
+      {
+        !post.data.password && summaryText && summarySource && (
+          <SummaryPanel client:visible summary={summaryText} source={summarySource} className="mt-2" locale={locale} />
+        )
+      }
+      <article class="prose dark:prose-invert" data-pagefind-body>
+        <CustomContent Content={Content} />
+      </article>
+      {sealMarks.length > 0 && <ColophonSeal items={sealMarks} date={post.data.date} locale={locale} />}
       <PostPagination prevPost={prevPost} nextPost={nextPost} locale={locale} />
       <Comment />
     </div>
