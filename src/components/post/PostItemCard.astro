@@ -109,7 +109,7 @@ const titleMorph = postTitleMorphName(slug);
           </a>
         )
       }
-      <div class="text-muted-foreground flex shrink-0 items-center gap-3 text-xs">
+      <div class="text-muted-foreground flex shrink-0 items-center gap-3 text-xs tabular-nums">
         {
           date ? (
             <p class="flex-center gap-1 whitespace-nowrap">
@@ -156,7 +156,7 @@ const titleMorph = postTitleMorphName(slug);
       <div class="flex items-center gap-2">
         <a href={href} class="min-w-0 flex-1 outline-none">
           <h2
-            class="text-primary hover:text-blue line-clamp-1 w-fit max-w-full truncate text-xl font-bold transition-colors duration-300"
+            class="text-primary hover:text-blue w-fit max-w-full truncate text-xl font-bold tracking-[-0.01em] transition-colors duration-300"
             transition:name={titleMorph}
             transition:animate="initial"
             data-morph={titleMorph}
@@ -184,7 +184,7 @@ const titleMorph = postTitleMorphName(slug);
     </div>
     <p
       class={cn(
-        'text-muted-foreground line-clamp-3 h-15 text-sm md:h-auto md:max-h-15',
+        'text-muted-foreground line-clamp-3 min-h-[4.25rem] text-sm leading-relaxed md:min-h-0',
         getStaggerPadding(2),
         'md:pl-0 md:pr-0',
       )}

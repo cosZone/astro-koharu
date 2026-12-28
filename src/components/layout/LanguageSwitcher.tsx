@@ -54,9 +54,11 @@ const LanguageSwitcherComponent = ({ locale: _ssrLocale, className, open, onOpen
           key: entry.code,
           href: getAlternateUrl(currentPath, entry.code),
           label: entry.label,
+          lang: entry.code,
           current: entry.code === locale,
         }))}
         onSelect={close}
+        useSystemFont
       />
     ),
     [locale, currentPath],

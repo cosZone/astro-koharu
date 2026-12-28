@@ -27,7 +27,7 @@ const startYear = siteConfig?.startYear ?? currentYear;
     <FooterAnnouncementEntry client:idle />
 
     <!-- Site Stats -->
-    <div class="text-muted-foreground flex flex-wrap items-center justify-center gap-6 text-sm md:gap-4">
+    <div class="text-muted-foreground flex flex-wrap items-center justify-center gap-6 text-sm tabular-nums md:gap-4">
       <button class="flex items-center gap-2 opacity-75 transition-opacity duration-300 hover:opacity-100" title={t(locale, 'footer.totalWordsTitle')}>
         <Icon name="ri:file-text-line" class="h-4 w-4" />
         <span class="font-medium">{stats.formattedWords}</span>
@@ -63,7 +63,7 @@ const startYear = siteConfig?.startYear ?? currentYear;
     </div>
 
     <!-- Copyright -->
-    <div class="text-muted-foreground flex items-center gap-0.5 text-sm">
+    <div class="text-muted-foreground flex items-center gap-0.5 text-sm tabular-nums">
       <span class="opacity-75">©</span>
       <span class="font-medium opacity-75">{startYear}</span>
       {

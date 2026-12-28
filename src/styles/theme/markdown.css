@@ -16,12 +16,10 @@
   --tw-prose-th-borders: hsl(var(--border));
   --tw-prose-td-borders: hsl(var(--border) / 0.7);
 
-  /* Reader variables are set by src/store/settings.ts and the inline Layout.astro script. */
+  /* Reader variables are set by src/store/settings.ts and the inline BootScripts.astro script. */
   font-size: var(--reader-font-size, 1rem);
   line-height: var(--reader-line-height, 1.8);
 
-  /* Preserve the original full-width layout until the reader chooses a custom measure.
-     JavaScript converts that measure to px so differently sized children share one width. */
   width: 100%;
   min-width: 0;
   max-width: var(--reader-measure, none);
@@ -82,12 +80,13 @@
     /* 阴影 */
     box-shadow: 0 1px 2px 0 hsl(var(--primary) / 0.05);
 
-    /* 内边距 */
-    padding: 0.15rem 0.375rem;
+    /* 内边距随正文字号缩放 */
+    padding: 0.12em 0.35em;
 
-    /* 字体 */
-    font-size: 0.9em;
-    font-weight: 500;
+    /* 调小字号并采用常规字重，让等宽行内代码与正文保持一致的视觉灰度 */
+    font-size: 0.85em;
+    font-weight: 400;
+    letter-spacing: 0;
 
     word-break: break-word;
     -webkit-box-decoration-break: clone;
@@ -136,7 +135,54 @@
     }
   }
 
-  /* 级别标签 */
+  /* Optical heading rhythm: tighter line-height and negative tracking on larger display sizes,
+     plus stronger top-vs-bottom proximity ratio so headings clearly belong to the content below. */
+  h1 {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-top: 0;
+    margin-bottom: 0.65em;
+  }
+
+  h2 {
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-top: 2.25em;
+    margin-bottom: 0.6em;
+  }
+
+  h3 {
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin-top: 1.75em;
+    margin-bottom: 0.45em;
+  }
+
+  h4 {
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    margin-top: 1.5em;
+    margin-bottom: 0.35em;
+  }
+
+  h5,
+  h6 {
+    line-height: 1.45;
+    letter-spacing: 0;
+    margin-top: 1.25em;
+    margin-bottom: 0.35em;
+  }
+
+  /* Tighten consecutive sub-headings when no intro paragraph sits between them. */
+  h2 + h3 {
+    margin-top: 0.9em;
+  }
+
+  h3 + h4 {
+    margin-top: 0.75em;
+  }
+
+  /* 级别标签（对齐首行，多行标题时不掉到底部行） */
   h1::before,
   h2::before,
   h3::before,
@@ -145,17 +191,19 @@
   h6::before {
     content: attr(data-level);
     position: absolute;
-    left: -1.5em;
-    bottom: 0;
+    left: -1.75em;
+    top: 0.38em;
 
     /* 样式 */
     font-size: 0.75rem;
     font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
     color: hsl(var(--muted-foreground));
     opacity: 0.5;
 
     /* 等宽字体 */
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font-mono);
 
     transition: opacity 0.3s ease;
   }
@@ -512,7 +560,57 @@
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    font-variant-numeric: tabular-nums;
   }
+}
+
+/* ========== Article reading measure & symmetrical wide media breakout ========== */
+
+.post-article-body {
+  container-type: inline-size;
+}
+
+.post-reading-measure,
+.prose-article {
+  --prose-default-measure: 44rem;
+  font-size: var(--reader-font-size, 1rem);
+  width: 100%;
+  min-width: 0;
+  max-width: var(--reader-measure, var(--prose-default-measure));
+  margin-inline: auto;
+}
+
+@supports (width: 1ic) {
+  .post-reading-measure,
+  .prose-article {
+    --prose-default-measure: 44ic;
+  }
+}
+
+html:lang(en) :is(.post-reading-measure, .prose-article) {
+  --prose-default-measure: 68ch;
+}
+
+/* Let wide blocks (code, diagrams, tables, landscape images, link embeds) breathe across the full card column. */
+.prose-article > .custom-content
+  > :is(
+    pre,
+    .code-block-wrapper,
+    .mermaid-wrapper,
+    .infographic-wrapper,
+    table,
+    .markdown-image-wrapper:not(.portrait),
+    .markdown-image-row,
+    .link-preview-block
+  ),
+.prose-article > .custom-content > p:has(> .markdown-image-wrapper:not(.portrait):only-child) {
+  width: 100cqi;
+  max-width: 100cqi;
+  margin-inline: calc((100% - 100cqi) / 2);
+}
+
+.prose-article > .custom-content > :is(figure, .markdown-image-wrapper.portrait) {
+  max-width: 100cqi;
 }
 
 /* ========== Code/Mermaid/Infographic wrapper layout ========== */
@@ -1046,4 +1144,10 @@ html[data-reader-font="local"]:lang(ja) .prose :is(h1, h2, h3, h4, h5, h6) {
 
 html.reader-justify .prose {
   text-align: justify;
+  text-justify: inter-character;
+  hyphens: auto;
+}
+
+html.reader-justify:lang(en) .prose {
+  text-justify: inter-word;
 }

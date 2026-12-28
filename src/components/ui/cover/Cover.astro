@@ -67,7 +67,7 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
       title ? (
         <h1
           class:list={[
-            'motion-rise shadow-text word-break flex items-center gap-2 text-center font-bold text-balance',
+            'motion-rise shadow-text flex items-center gap-2 text-center font-bold text-balance',
             MAX_WIDTH.content,
             compact
               ? 'text-4xl/[1.15] tracking-[0.08em] tablet:text-3xl/[1.15] tablet:tracking-[0.05em]'
@@ -91,7 +91,7 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
       ) : data ? (
         <>
           <h1
-            class={`motion-rise shadow-text word-break text-4.5xl text-center font-bold md:text-2xl ${MAX_WIDTH.content} flex flex-wrap items-center justify-center gap-3`}
+            class={`motion-rise shadow-text text-4.5xl/[1.2] tracking-[-0.015em] text-center font-bold text-balance md:text-2xl/[1.25] ${MAX_WIDTH.content} flex flex-wrap items-center justify-center gap-3`}
             transition:name={titleMorph}
             transition:animate="initial"
             data-morph={titleMorph}
@@ -105,7 +105,7 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
             )}
           </h1>
           {data && (
-            <p class="motion-rise mt-3 flex flex-wrap items-center justify-center gap-4 md:text-xs" style="--i: 1">
+            <p class="motion-rise mt-3 flex flex-wrap items-center justify-center gap-4 tabular-nums md:text-xs" style="--i: 1">
               <span class="flex items-center gap-1">
                 <Icon name="fa6-solid:calendar-days" />
                 {t(locale, "post.publishedAt", { date: date ? displayDate.datetime(date) : '' })}
