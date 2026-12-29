@@ -40,10 +40,11 @@ const DropdownNavComponent = ({
           ? [
               {
                 key: child.path,
-                href: child.localeIndependent ? child.path : localizedPath(child.path, locale),
+                href: child.external || child.localeIndependent ? child.path : localizedPath(child.path, locale),
                 label: resolveNavName(child.nameKey, child.name, locale),
                 icon: child.icon,
-                current: strippedPath === child.path,
+                current: !child.external && strippedPath === child.path,
+                external: child.external,
               },
             ]
           : [],

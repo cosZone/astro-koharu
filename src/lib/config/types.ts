@@ -240,6 +240,8 @@ export interface RouterItem {
   feature?: 'moments';
   /** Keep this link on its canonical path instead of adding a locale prefix. */
   localeIndependent?: boolean;
+  /** External link: used as-is, opened in a new tab, and never marked as the current page. */
+  external?: boolean;
   children?: RouterItem[];
 }
 

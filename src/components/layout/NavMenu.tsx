@@ -16,6 +16,8 @@ export interface NavMenuItem {
   label: string;
   icon?: string;
   current?: boolean;
+  /** External link: opens in a new tab. */
+  external?: boolean;
   /** BCP 47 language code for localized labels (e.g. language switcher items). */
   lang?: string;
 }
@@ -55,6 +57,8 @@ export function NavMenu({ items, onSelect, useSystemFont = false }: NavMenuProps
             if (!(event.relatedTarget instanceof Node && listRef.current?.contains(event.relatedTarget))) setIntent(null);
           }}
           aria-current={item.current ? 'page' : undefined}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
           data-glide-key={item.key}
           className="nav-dropdown-item"
         >

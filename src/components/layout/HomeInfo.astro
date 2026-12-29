@@ -30,7 +30,8 @@ const avatar = siteConfig.avatar ?? '/img/avatar.webp';
 const description = siteConfig.description?.replace(/\s+([/|·])\s+/g, '\u00a0$1 ');
 
 const resolveUrl = (item: Router) =>
-  item.path ? (item.localeIndependent ? item.path : localizedPath(item.path, locale)) : item.path;
+  item.path ? (item.external || item.localeIndependent ? item.path : localizedPath(item.path, locale)) : item.path;
+const externalAttrs = (item: Router) => (item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
 const stats = [
   { href: localizedPath('/', locale), count: postCount, label: t(locale, 'homeInfo.articles') },
@@ -94,12 +95,13 @@ const stats = [
               <div class="home-nav-collapse">
                 <div class="home-nav-children">
                   {item.children.map((child) => {
-                    const isCurrent = child.path === strippedPath;
+                    const isCurrent = !child.external && child.path === strippedPath;
                     return (
                       <a
                         href={resolveUrl(child)}
                         class="home-nav-child"
                         aria-current={isCurrent ? 'page' : undefined}
+                        {...externalAttrs(child)}
                       >
                         {child.icon && <Icon name={child.icon} class="home-nav-icon" />}
                         <span class="home-nav-label">{resolveNavName(child.nameKey, child.name, locale)}</span>
@@ -111,9 +113,9 @@ const stats = [
             </div>
           );
         }
-        const isCurrent = item.path === strippedPath;
+        const isCurrent = !item.external && item.path === strippedPath;
         return (
-          <a href={resolveUrl(item)} class="home-nav-row" aria-current={isCurrent ? 'page' : undefined}>
+          <a href={resolveUrl(item)} class="home-nav-row" aria-current={isCurrent ? 'page' : undefined} {...externalAttrs(item)}>
             {item.icon && <Icon name={item.icon} class="home-nav-icon" />}
             <span class="home-nav-label">{displayName}</span>
           </a>
