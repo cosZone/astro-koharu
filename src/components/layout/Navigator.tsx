@@ -47,17 +47,20 @@ interface ButtonLinkProps {
   url: string;
   label: string;
   isActive: boolean;
+  external?: boolean;
   glideKey: string;
   onIntent: () => void;
   children: React.ReactNode;
 }
 
-function ButtonLink({ url, label, isActive, glideKey, onIntent, children }: ButtonLinkProps) {
+function ButtonLink({ url, label, isActive, external, glideKey, onIntent, children }: ButtonLinkProps) {
   return (
     <a
       href={url}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       data-glide-key={glideKey}
       onPointerEnter={onIntent}
       onFocus={onIntent}
@@ -174,13 +177,14 @@ const Navigator = memo(function Navigator({ currentPath, locale = defaultLocale 
             );
           }
           if (!item.path || !displayName) return null;
-          const localizedUrl = item.localeIndependent ? item.path : localizedPath(item.path, locale);
+          const localizedUrl = item.external || item.localeIndependent ? item.path : localizedPath(item.path, locale);
           return (
             <ButtonLink
               key={item.path}
               url={localizedUrl}
               label={displayName}
-              isActive={item.path === strippedPath}
+              isActive={!item.external && item.path === strippedPath}
+              external={item.external}
               glideKey={key}
               onIntent={() => setIntent(key)}
             >
