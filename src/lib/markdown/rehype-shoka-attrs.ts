@@ -1,13 +1,13 @@
 /**
  * Rehype plugin for Shoka-style attribute syntax
  *
- * Handles two patterns:
+ * Handles three patterns:
  * 1. Inline: [text]{.class1 .class2 #id} → <span class="class1 class2" id="id">text</span>
  * 2. Block-level: A paragraph containing only {.class} → applies to previous sibling element
  * 3. List item: trailing {.class} on li text → applies to the <li>
  */
 import type { Element, ElementContent, Root, Text } from 'hast';
-import { visit } from 'unist-util-visit';
+import { SKIP, visit } from 'unist-util-visit';
 
 /** Parse {.class1 .class2 #id key=value} into properties */
 function parseAttrs(attrStr: string): Record<string, string> {
@@ -51,6 +51,64 @@ const INLINE_ATTR_REGEX = /\[([^\]]*)\]\{([^}]+)\}/g;
 /** Check if text is a block-level attr-only pattern {.class} */
 const BLOCK_ATTR_REGEX = /^\{([^}]+)\}$/;
 
+/** Follow inline wrappers only, never search into neighboring blocks or code. */
+function containsRuby(child: ElementContent): boolean {
+  if (child.type !== 'element') return false;
+  if (child.tagName === 'ruby') return true;
+  if (child.tagName === 'span' && String(child.properties.style).startsWith('text-emphasis:')) return true;
+  return ['strong', 'em', 'del', 'a', 'span', 'spoiler-span'].includes(child.tagName) && child.children.some(containsRuby);
+}
+
+function attributeSpan(children: ElementContent[], attrs: string): Element {
+  const span: Element = { type: 'element', tagName: 'span', properties: {}, children };
+  applyAttrs(span, parseAttrs(attrs));
+  return span;
+}
+
+/** Pair class delimiters across inline siblings without serializing their contents.
+ * Only parents containing Ruby need this pass. The stack indexes the output,
+ * so unmatched brackets remain literal and adjacent spans stay independent.
+ */
+function wrapRubySpans(parent: Element) {
+  const children = parent.children;
+  if (!children.some((child) => child.type === 'text' && child.value.includes(']{'))) return;
+  if (!children.some(containsRuby)) return;
+  const result: ElementContent[] = [];
+  const openings: number[] = [];
+  // Consume complete inline attributes before list handling can mistake them for item markers.
+  const tokens = /\[([^[\]]*)\]\{([^{}]+)\}|\[|\](?:\{(\.[\w-]+(?:[ \t]+\.[\w-]+)*)\})?/g;
+  for (const child of children) {
+    if (child.type !== 'text') {
+      result.push(child);
+      continue;
+    }
+    let offset = 0;
+    for (const match of child.value.matchAll(tokens)) {
+      if (match.index > offset) result.push({ type: 'text', value: child.value.slice(offset, match.index) });
+      offset = match.index + match[0].length;
+      if (match[2]) {
+        result.push(attributeSpan([{ type: 'text', value: match[1] }], match[2]));
+        continue;
+      }
+      if (match[0] === '[') {
+        // Do not create arbitrarily deep trees from unmatched delimiters.
+        if (openings.length >= 32) return;
+        openings.push(result.length);
+        result.push({ type: 'text', value: '[' });
+        continue;
+      }
+      const start = openings.pop();
+      if (start === undefined || !match[3]) {
+        result.push({ type: 'text', value: match[0] });
+        continue;
+      }
+      result[start] = attributeSpan(result.splice(start + 1), match[3]);
+    }
+    if (offset < child.value.length) result.push({ type: 'text', value: child.value.slice(offset) });
+  }
+  parent.children = result;
+}
+
 export function rehypeShokaAttrs() {
   return (tree: Root) => {
     // Pass 1: Handle block-level {.class} paragraphs → apply to previous sibling
@@ -85,6 +143,9 @@ export function rehypeShokaAttrs() {
     const TRAILING_ATTR_REGEX = /^\{([^}]+)\}/;
 
     visit(tree, 'element', (node: Element) => {
+      if (node.tagName === 'code' || node.tagName === 'pre') return SKIP;
+      wrapRubySpans(node);
+
       // --- Part A: List item trailing {.class} ---
       // Scans all children of <li> for trailing {.class} patterns — handles:
       //   - Direct text child (simple li)
@@ -92,14 +153,23 @@ export function rehypeShokaAttrs() {
       //   - Non-last text children (li with sub-list where text precedes <ul>)
       if (node.tagName === 'li') {
         let liHandled = false;
-        for (const child of node.children) {
+        for (const [index, child] of node.children.entries()) {
           let textNode: Text | undefined;
 
           if (child.type === 'text') {
+            const previous = node.children[index - 1];
+            if (previous?.type === 'element' && previous.tagName === 'ruby') {
+              // Quiz markers belong to the list item even when it ends in Ruby.
+              const suffix = child.value.match(/^\{(\.[\w-]+(?:[ \t]+\.[\w-]+)*)\}/);
+              if (suffix && !/\.(?:quiz|correct)\b/.test(suffix[1])) {
+                applyAttrs(previous, parseAttrs(suffix[1]));
+                child.value = child.value.slice(suffix[0].length);
+              }
+            }
             textNode = child;
           } else if (child.type === 'element' && child.children.length > 0) {
             const last = child.children[child.children.length - 1];
-            if (last?.type === 'text') textNode = last as Text;
+            if (child.tagName !== 'code' && last?.type === 'text') textNode = last;
           }
 
           if (!textNode) continue;
@@ -140,6 +210,7 @@ export function rehypeShokaAttrs() {
         }
 
         if (!prevElement) continue;
+        if (prevElement.tagName === 'ruby' && !/^\.[\w-]+(?:[ \t]+\.[\w-]+)*$/.test(match[1])) continue;
 
         applyAttrs(prevElement, parseAttrs(match[1]));
 
@@ -153,8 +224,10 @@ export function rehypeShokaAttrs() {
     });
 
     // Pass 3: Handle inline [text]{.class} in text nodes
-    visit(tree, 'text', (node: Text, index, parent) => {
-      if (index === undefined || !parent) return;
+    visit(tree, (node, index, parent) => {
+      // Keep syntax examples and math literal, including highlighted code spans.
+      if (node.type === 'element' && (node.tagName === 'code' || node.tagName === 'pre')) return SKIP;
+      if (node.type !== 'text' || index === undefined || !parent) return;
       if (!('children' in parent)) return;
 
       const text = node.value;
@@ -169,18 +242,7 @@ export function rehypeShokaAttrs() {
           parts.push({ type: 'text', value: text.slice(lastIndex, match.index) });
         }
 
-        const content = match[1];
-        const attrStr = match[2];
-        const attrs = parseAttrs(attrStr);
-
-        const span: Element = {
-          type: 'element',
-          tagName: 'span',
-          properties: {},
-          children: [{ type: 'text', value: content }],
-        };
-        applyAttrs(span, attrs);
-        parts.push(span);
+        parts.push(attributeSpan([{ type: 'text', value: match[1] }], match[2]));
 
         lastIndex = match.index + match[0].length;
       }

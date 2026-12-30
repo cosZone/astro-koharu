@@ -7,11 +7,22 @@
 import type { PhrasingContent, Root } from 'mdast';
 import { visit } from 'unist-util-visit';
 import { escapeHtml } from './shoka-renderers';
+import { SHOKA_RUBY_PATTERN } from './shoka-ruby-pattern';
+
+declare module 'mdast' {
+  interface PhrasingContentMap {
+    shokaSpoiler: {
+      type: 'shokaSpoiler';
+      children: PhrasingContent[];
+      data: { hName: string; hProperties: { className?: string[] } };
+    };
+  }
+}
 
 const SPOILER_REGEX = /!!([^!\s](?:[^!]*[^!\s])?)!!/g;
 
 /** Matches a trailing {.class #id key=value} attribute block */
-const TRAILING_ATTRS = /^\{([^}]+)\}/;
+const TRAILING_ATTRS = /^\{([^{}]+)\}/;
 
 /** Validates a CSS identifier (class name) */
 const CSS_IDENT = /^[a-zA-Z_-][a-zA-Z0-9_-]*$/;
@@ -44,9 +55,22 @@ export function remarkShokaSpoiler() {
         let extraClasses: string[] = [];
         const afterMatch = text.slice(match.index + match[0].length);
         const attrMatch = TRAILING_ATTRS.exec(afterMatch);
-        if (attrMatch) {
+        if (attrMatch && !SHOKA_RUBY_PATTERN.test(attrMatch[0])) {
           extraClasses = extractClasses(attrMatch[1]);
           SPOILER_REGEX.lastIndex += attrMatch[0].length;
+        }
+
+        // Keep annotated content available to the Ruby plugin that runs next.
+        if (SHOKA_RUBY_PATTERN.test(match[1])) {
+          const blur = extraClasses.includes('blur');
+          const className = blur ? ['spoiler', ...extraClasses] : extraClasses;
+          parts.push({
+            type: 'shokaSpoiler',
+            children: [{ type: 'text', value: match[1] }],
+            data: { hName: blur ? 'span' : 'spoiler-span', hProperties: className.length ? { className } : {} },
+          });
+          lastIndex = SPOILER_REGEX.lastIndex;
+          continue;
         }
 
         const safeContent = escapeHtml(match[1]);
@@ -70,6 +94,7 @@ export function remarkShokaSpoiler() {
       }
 
       parent.children.splice(index, 1, ...parts);
+      return index + parts.length;
     });
   };
 }
