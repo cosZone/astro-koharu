@@ -211,7 +211,7 @@ if (contentConfig.enableShokaContainers || contentConfig.enableShokaHexoTags || 
 // is already parsed into inlineMath/math nodes and won't be touched by text-scanning plugins.
 if (contentConfig.enableMath) remarkPlugins.push(remarkMath);
 if (contentConfig.enableShokaSpoiler) remarkPlugins.push(remarkShokaSpoiler);
-if (contentConfig.enableShokaRuby) remarkPlugins.push(remarkShokaRuby);
+if (contentConfig.enableShokaRuby) remarkPlugins.push([remarkShokaRuby, { enableAttrs: contentConfig.enableShokaAttrs }]);
 if (contentConfig.enableShokaEffects) {
   remarkPlugins.push(remarkIns, remarkMark);
 }

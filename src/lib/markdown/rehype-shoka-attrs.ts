@@ -7,7 +7,7 @@
  * 3. List item: trailing {.class} on li text → applies to the <li>
  */
 import type { Element, ElementContent, Root, Text } from 'hast';
-import { visit } from 'unist-util-visit';
+import { SKIP, visit } from 'unist-util-visit';
 
 /** Parse {.class1 .class2 #id key=value} into properties */
 function parseAttrs(attrStr: string): Record<string, string> {
@@ -99,7 +99,7 @@ export function rehypeShokaAttrs() {
             textNode = child;
           } else if (child.type === 'element' && child.children.length > 0) {
             const last = child.children[child.children.length - 1];
-            if (last?.type === 'text') textNode = last as Text;
+            if (child.tagName !== 'code' && last?.type === 'text') textNode = last;
           }
 
           if (!textNode) continue;
@@ -153,8 +153,10 @@ export function rehypeShokaAttrs() {
     });
 
     // Pass 3: Handle inline [text]{.class} in text nodes
-    visit(tree, 'text', (node: Text, index, parent) => {
-      if (index === undefined || !parent) return;
+    visit(tree, (node, index, parent) => {
+      // Keep syntax examples and math literal, including highlighted code spans.
+      if (node.type === 'element' && (node.tagName === 'code' || node.tagName === 'pre')) return SKIP;
+      if (node.type !== 'text' || index === undefined || !parent) return;
       if (!('children' in parent)) return;
 
       const text = node.value;

@@ -239,7 +239,7 @@ export async function renderEditorMarkdown(source: string, options: EditorRender
   }
   if (config.enableMath) processor.use(remarkMath);
   if (config.enableShokaSpoiler) processor.use(remarkShokaSpoiler);
-  if (config.enableShokaRuby) processor.use(remarkShokaRuby);
+  if (config.enableShokaRuby) processor.use(remarkShokaRuby, { enableAttrs: config.enableShokaAttrs });
   if (config.enableShokaEffects) processor.use(remarkIns).use(remarkMark);
   if (config.enableEncryptedBlock) {
     processor.use(remarkDirective).use(remarkLiteralDirectives).use(remarkEncryptedDirective);

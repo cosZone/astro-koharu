@@ -284,3 +284,25 @@ test('diagrams preserve source for the actual Mermaid and infographic enhancers'
   assert.match(html, /infographic list-row-simple-horizontal/);
   assert.doesNotMatch(html, /data-processed=/);
 });
+
+test('preview renders ruby colors on both sides and on the surrounding phrase', async () => {
+  const source = '[前{[漢]{.blue}字^[か]{.pink}んじ}後]{.red}';
+  const { html } = await renderEditorMarkdown(source);
+  assert.equal(
+    html,
+    '<p><span class="red">前<ruby><span class="blue">漢</span>字<rp>(</rp><rt><span class="pink">か</span>んじ</rt><rp>)</rp></ruby>後</span></p>',
+  );
+  const disabled = await renderEditorMarkdown(source, { contentConfig: { enableShokaAttrs: false } });
+  assert.equal(disabled.html, `<p>${source}</p>`);
+});
+
+test('ruby colors coexist with links, effects, spoilers and independent feature switches', async () => {
+  const source = '[リンク](https://example.org) [{漢^かん}]{.pink} ++強調++{.wavy} !!秘密!!{.blur} [色]{.red}';
+  const { html } = await renderEditorMarkdown(source);
+  assert.match(html, /<a [^>]+>リンク<\/a> <span class="pink"><ruby>漢/);
+  assert.match(html, /<ins class="wavy">強調<\/ins> <span class="spoiler blur">秘密<\/span> <span class="red">色<\/span>/);
+  const noRuby = await renderEditorMarkdown('[{漢^かん}]{.pink}', { contentConfig: { enableShokaRuby: false } });
+  assert.equal(noRuby.html, '<p><span class="pink">{漢^かん}</span></p>');
+  const noEffects = await renderEditorMarkdown('{[漢]{.pink}^かん}', { contentConfig: { enableShokaEffects: false } });
+  assert.match(noEffects.html, /<ruby><span class="pink">漢<\/span>/);
+});

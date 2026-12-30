@@ -1,66 +1,66 @@
 /**
- * Remark plugin for Shoka ruby (furigana) syntax
- *
- * {text^annotation} → <ruby>text<rp>(</rp><rt>annotation</rt><rp>)</rp></ruby>
- * {text^=annotation} → whole-word ruby annotation
- * {text^*} → emphasis dots (text-emphasis: filled circle)
+ * Render {base^reading}, {base^=whole word} and {base^*} emphasis dots.
+ * Resolve colors before Ruby splits the surrounding text into separate nodes.
  */
 import type { PhrasingContent, Root } from 'mdast';
 import { visit } from 'unist-util-visit';
 import { escapeHtml } from './shoka-renderers';
-import { SHOKA_RUBY_PATTERN } from './shoka-ruby-pattern';
+import { RUBY_COLOR, SHOKA_RUBY_PATTERN } from './shoka-ruby-pattern';
 
 const RUBY_REGEX = new RegExp(SHOKA_RUBY_PATTERN.source, 'g');
+const INLINE_COLOR = new RegExp(String.raw`\[([^\[\]{}]*)\]${RUBY_COLOR.source}`, 'g');
+// Require at least one Ruby expression. Ordinary [text]{.color} belongs to rehypeShokaAttrs.
+const PHRASE = String.raw`\[[^\[\]{}]*(?:${SHOKA_RUBY_PATTERN.source}[^\[\]{}]*)+\]${RUBY_COLOR.source}`;
+const COLORED_RUBY = new RegExp(`${PHRASE}|${SHOKA_RUBY_PATTERN.source}`, 'g');
 
-export function remarkShokaRuby() {
+function renderText(text: string): string {
+  return escapeHtml(text).replace(INLINE_COLOR, '<span class="$2">$1</span>');
+}
+
+function renderRuby(source: string): string {
+  const separator = source.indexOf('^');
+  const base = renderText(source.slice(1, separator));
+  const annotation = source.slice(separator + 1, -1);
+  if (annotation === '*') {
+    return `<span style="text-emphasis:filled circle;-webkit-text-emphasis:filled circle">${base}</span>`;
+  }
+  const reading = renderText(annotation.replace(/^=/, ''));
+  return `<ruby>${base}<rp>(</rp><rt>${reading}</rt><rp>)</rp></ruby>`;
+}
+
+function renderPhrase(source: string): string {
+  const end = source.lastIndexOf(']');
+  const color = source.slice(end + 3, -1);
+  const body = source.slice(1, end);
+  const parts: string[] = [];
+  let offset = 0;
+  for (const match of body.matchAll(RUBY_REGEX)) {
+    parts.push(escapeHtml(body.slice(offset, match.index)), renderRuby(match[0]));
+    offset = match.index + match[0].length;
+  }
+  parts.push(escapeHtml(body.slice(offset)));
+  return `<span class="${color}">${parts.join('')}</span>`;
+}
+
+export function remarkShokaRuby({ enableAttrs = true } = {}) {
   return (tree: Root) => {
     visit(tree, 'text', (node, index, parent) => {
       if (index === undefined || !parent) return;
-      if (!('children' in parent)) return;
-
       const text = node.value;
-      RUBY_REGEX.lastIndex = 0;
+      if (!text.includes('^')) return;
       const parts: PhrasingContent[] = [];
-      let lastIndex = 0;
-      for (let match = RUBY_REGEX.exec(text); match !== null; match = RUBY_REGEX.exec(text)) {
-        if (match.index > lastIndex) {
-          parts.push({ type: 'text', value: text.slice(lastIndex, match.index) });
-        }
-
-        const baseText = match[1];
-        const annotation = match[2];
-
-        if (annotation === '*') {
-          // Emphasis dots
-          parts.push({
-            type: 'html',
-            value: `<span style="text-emphasis:filled circle;-webkit-text-emphasis:filled circle">${escapeHtml(baseText)}</span>`,
-          });
-        } else if (annotation.startsWith('=')) {
-          // Whole-word annotation (remove leading =)
-          const rubyText = annotation.slice(1);
-          parts.push({
-            type: 'html',
-            value: `<ruby>${escapeHtml(baseText)}<rp>(</rp><rt>${escapeHtml(rubyText)}</rt><rp>)</rp></ruby>`,
-          });
-        } else {
-          // Standard ruby annotation
-          parts.push({
-            type: 'html',
-            value: `<ruby>${escapeHtml(baseText)}<rp>(</rp><rt>${escapeHtml(annotation)}</rt><rp>)</rp></ruby>`,
-          });
-        }
-
-        lastIndex = match.index + match[0].length;
+      let offset = 0;
+      for (const match of text.matchAll(enableAttrs ? COLORED_RUBY : RUBY_REGEX)) {
+        const source = match[0];
+        if (!enableAttrs && source.includes(']{.')) continue;
+        if (match.index > offset) parts.push({ type: 'text', value: text.slice(offset, match.index) });
+        parts.push({ type: 'html', value: source.startsWith('[') ? renderPhrase(source) : renderRuby(source) });
+        offset = match.index + source.length;
       }
-
-      if (parts.length === 0) return;
-
-      if (lastIndex < text.length) {
-        parts.push({ type: 'text', value: text.slice(lastIndex) });
-      }
-
+      if (!parts.length) return;
+      if (offset < text.length) parts.push({ type: 'text', value: text.slice(offset) });
       parent.children.splice(index, 1, ...parts);
+      return index + parts.length;
     });
   };
 }
